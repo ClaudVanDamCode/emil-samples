@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ember &amp; Oak: restaurant landing page sample</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#120d0a;--bg2:#1c1410;--ink:#f6eee6;--mute:#bfae9f;--gold:#e0a458;--ember:#d9572b;--line:rgba(246,238,230,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(18,13,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:Fraunces,serif;font-size:22px;letter-spacing:.5px}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--mute)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--gold);color:#1a120c;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(224,164,88,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{position:relative;min-height:100vh;display:grid;align-items:center;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:20px;pointer-events:none}
+.hero .copy{pointer-events:auto}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(44px,6.4vw,86px);margin:18px 0 20px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{color:var(--mute);max-width:470px;font-size:18px}
+.hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:34px;margin-top:46px;color:var(--mute);font-size:13px}
+.hero .facts b{display:block;color:var(--ink);font-family:Fraunces,serif;font-size:26px;font-weight:600}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:11px;letter-spacing:3px;color:var(--mute);text-transform:uppercase}
+.scroll i{display:block;width:1px;height:40px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+section{padding:120px 0}
+.head{text-align:center;max-width:640px;margin:0 auto 56px}
+.head h2{font-size:clamp(34px,4vw,52px);margin-top:12px}
+.head p{color:var(--mute);margin-top:14px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;perspective:1000px}
+.card{background:linear-gradient(160deg,#2a1d15,#17100c);border:1px solid var(--line);border-radius:22px;padding:34px 28px;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;will-change:transform}
+.card:hover{box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.card .ico{font-size:34px;transform:translateZ(40px)}
+.card h3{font-size:24px;margin:18px 0 10px;transform:translateZ(30px)}
+.card p{color:var(--mute);font-size:15px;transform:translateZ(20px)}
+.menu{background:var(--bg2);border-block:1px solid var(--line)}
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:40px;flex-wrap:wrap}
+.tab{padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer;transition:all .25s}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#1a120c}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;max-width:960px;margin:0 auto}
+.dish{display:flex;align-items:baseline;gap:12px;padding:20px 0;border-bottom:1px dashed var(--line);animation:pop .5s both}
+.dish h4{font:600 19px Fraunces,serif}
+.dish small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.dish .dots{flex:1}
+.dish .price{color:var(--gold);font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.plate3d{aspect-ratio:1;border-radius:50%;position:relative;perspective:900px}
+.plate3d .disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#f1e6d8 0 44%,#d8c8b6 45% 48%,#efe3d3 49% 70%,#cbb8a3 71%);box-shadow:0 40px 80px rgba(0,0,0,.6);transform:rotateX(58deg);animation:spin 18s linear infinite}
+.plate3d .food{position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle at 40% 40%,#e8803f,#a63b16 60%,#5a1e0b);transform:rotateX(58deg) translateZ(30px);filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))}
+.plate3d .herb{position:absolute;width:9%;height:4%;border-radius:50%;background:#6f9a3a;left:46%;top:44%;transform:rotateX(58deg) translateZ(60px) rotate(30deg);animation:bob 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotateX(58deg) rotateZ(360deg)}}
+@keyframes bob{50%{transform:rotateX(58deg) translateZ(75px) rotate(40deg)}}
+.story h2{font-size:clamp(32px,3.6vw,48px);margin:12px 0 20px}
+.story p{color:var(--mute);margin-bottom:16px}
+.quote{border-left:2px solid var(--gold);padding-left:18px;font-family:Fraunces,serif;font-size:20px;color:var(--ink)!important}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:linear-gradient(135deg,#2b1b12,#1a110c);border:1px solid var(--line);border-radius:28px;padding:56px}
+.book h2{font-size:clamp(30px,3.4vw,44px);margin:12px 0 16px}
+.book p{color:var(--mute)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12px;color:var(--mute);letter-spacing:1px;text-transform:uppercase;display:grid;gap:6px}
+input,select{background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 14px;font:15px Inter,sans-serif}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+form .full{grid-column:1/-1}
+.ok{grid-column:1/-1;color:var(--gold);min-height:22px;font-size:14px}
+.hours{display:flex;gap:40px;margin-top:30px;font-size:14px;color:var(--mute)}
+.hours b{color:var(--ink);display:block}
+.end{text-align:center;padding:50px 24px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.end .sig{margin-top:12px;color:var(--ink)}
+@media (max-width:900px){
+ nav ul{display:none}
+ .hero .wrap{grid-template-columns:1fr;padding-top:110px}
+ .hero{align-items:start;min-height:auto;padding-bottom:300px}
+ #scene{opacity:.9}
+ .cards,.story,.book,.dishes{grid-template-columns:1fr}
+ .book{padding:32px 22px}
+ form{grid-template-columns:1fr}
+ section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#top">Ember <span>&amp;</span> Oak</a>
+ <ul><li><a href="#experience">Experience</a></li><li><a href="#menu">Menu</a></li><li><a href="#story">Story</a></li><li><a href="#book">Reservations</a></li></ul>
+ <a class="btn" href="#book">Book a table</a>
+</div></nav>
+
+<header class="hero" id="top">
+ <canvas id="scene" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="copy reveal">
+   <div class="eyebrow">Wood-fired kitchen · Since 2014</div>
+   <h1>Fire, smoke &amp; <em>slow</em> evenings.</h1>
+   <p>Seasonal plates cooked over oak embers, a cellar of small-farm wines and a room made for lingering. Move your mouse: the plate follows you.</p>
+   <div class="cta"><a class="btn" href="#book">Reserve tonight</a><a class="btn ghost" href="#menu">See the menu</a></div>
+   <div class="facts"><div><b>48</b>seats</div><div><b>12</b>dishes a season</div><div><b>5–11</b>open nightly</div></div>
+  </div>
+ </div>
+ <div class="scroll">Scroll<i></i></div>
+</header>
+
+<section id="experience"><div class="wrap">
+ <div class="head reveal"><div class="eyebrow">The experience</div><h2>Three reasons guests come back</h2><p>Cards tilt in 3D under the cursor: a small touch that makes the page feel alive.</p></div>
+ <div class="cards">
+  <div class="card reveal"><div class="ico">🔥</div><h3>Open fire kitchen</h3><p>Every dish passes over the hearth. Sit at the counter and watch it happen.</p></div>
+  <div class="card reveal"><div class="ico">🍷</div><h3>Natural wine cellar</h3><p>Forty bottles from small growers, poured by the glass and paired by the staff.</p></div>
+  <div class="card reveal"><div class="ico">🌿</div><h3>Local, seasonal</h3><p>The menu changes with what the farms bring in. Nothing frozen, nothing flown.</p></div>
+ </div>
+</div></section>
+
+<section class="menu" id="menu"><div class="wrap">
+ <div class="head reveal"><div class="eyebrow">Tonight's menu</div><h2>Cooked over oak</h2></div>
+ <div class="tabs" role="tablist">
+  <button class="tab on" data-k="starters">Starters</button><button class="tab" data-k="mains">Mains</button><button class="tab" data-k="desserts">Desserts</button><button class="tab" data-k="drinks">Drinks</button>
+ </div>
+ <div class="dishes" id="dishes"></div>
+</div></section>
+
+<section id="story"><div class="wrap story">
+ <div class="plate3d reveal" aria-hidden="true"><div class="disc"></div><div class="food"></div><div class="herb"></div></div>
+ <div class="reveal">
+  <div class="eyebrow">Our story</div>
+  <h2>A neighbourhood room with a wood fire at its heart</h2>
+  <p>This section is where the restaurant's own story, chef and photos go. The spinning plate is pure CSS 3D, so it loads instantly on any phone.</p>
+  <p class="quote">"Simple food, cooked with patience."</p>
+ </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+ <div class="book reveal">
+  <div>
+   <div class="eyebrow">Reservations</div>
+   <h2>Save your seat by the fire</h2>
+   <p>Pick a date and party size. In the live site this form connects to the booking system the restaurant already uses.</p>
+   <div class="hours"><div><b>Tue–Thu</b>17:00–22:00</div><div><b>Fri–Sat</b>17:00–23:00</div><div><b>Sun</b>16:00–21:00</div></div>
+  </div>
+  <form id="f">
+   <label>Name<input required placeholder="Your name"></label>
+   <label>Guests<select><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5–8 guests</option></select></label>
+   <label>Date<input type="date" required id="d"></label>
+   <label>Time<select><option>17:30</option><option>18:30</option><option>19:30</option><option>20:30</option></select></label>
+   <button class="btn full" type="submit">Request table</button>
+   <div class="ok" id="ok"></div>
+  </form>
+ </div>
+</div></section>
+
+<div class="end">Sample landing page with an invented restaurant, built to show layout, 3D and motion. Photos, copy and colours are replaced with the restaurant's own.
+ <div class="sig">Emil, Digital Assistant at WIGGEN DIGITAL (Norway), org. no. 934956605</div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>
+// menu tabs
+const M={starters:[["Ember-roasted beets","whipped goat cheese, hazelnut","14"],["Charred leeks","brown butter, smoked trout roe","15"],["Sourdough & cultured butter","baked to order","7"],["Oak-grilled octopus","paprika, lemon, potato","18"]],
+mains:[["Dry-aged ribeye","bone marrow, fire-blistered onions","42"],["Whole grilled bream","fennel, salsa verde","34"],["Smoked half chicken","charred greens, jus","28"],["Hearth squash","miso, crispy sage, pepitas","24"]],
+desserts:[["Burnt Basque cheesecake","sour cherries","11"],["Ember-baked apple","vanilla ice cream, oat crumble","10"],["Dark chocolate tart","smoked salt","12"],["Cheese from the cellar","honey, crackers","14"]],
+drinks:[["Orange wine by the glass","rotating, ask the staff","12"],["Smoked old fashioned","oak, orange, bitters","15"],["House kombucha","seasonal fruit","6"],["Pairing for the menu","four glasses","45"]]};
+const D=document.getElementById('dishes');
+function show(k){D.innerHTML=M[k].map((x,i)=>`<div class="dish" style="animation-delay:${i*70}ms"><div><h4>${x[0]}</h4><small>${x[1]}</small></div><span class="dots"></span><span class="price">$${x[2]}</span></div>`).join('')}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');show(b.dataset.k)});
+show('starters');
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+// nav
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',scrollY>40));
+// tilt cards
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+// form demo
+const d=document.getElementById('d');d.min=new Date().toISOString().slice(0,10);
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent='Thank you. In the live site this sends the request to the restaurant.'};
+</script>
+<script type="module">
+import * as THREE from 'three';
+const cv=document.getElementById('scene');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();
+const C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.set(0,3.2,9);C.lookAt(0,0,0);
+S.add(new THREE.AmbientLight(0xffe2c4,.45));
+const key=new THREE.PointLight(0xffa860,60,30);key.position.set(3,5,4);S.add(key);
+const rim=new THREE.PointLight(0xd9572b,40,30);rim.position.set(-4,1,-3);S.add(rim);
+const g=new THREE.Group();S.add(g);
+const plate=new THREE.Mesh(new THREE.CylinderGeometry(2.2,1.7,.18,96),new THREE.MeshStandardMaterial({color:0xf1e6d8,roughness:.35}));g.add(plate);
+const rimM=new THREE.Mesh(new THREE.TorusGeometry(2.1,.09,24,120),new THREE.MeshStandardMaterial({color:0xe9dccb,roughness:.3}));rimM.rotation.x=Math.PI/2;rimM.position.y=.1;g.add(rimM);
+const steak=new THREE.Mesh(new THREE.SphereGeometry(.95,48,32),new THREE.MeshStandardMaterial({color:0x8a3414,roughness:.6}));steak.scale.set(1.2,.35,.85);steak.position.y=.35;g.add(steak);
+const veg=[0x6f9a3a,0xe0a458,0xd9572b];
+for(let i=0;i<9;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.16+Math.random()*.08,20,16),new THREE.MeshStandardMaterial({color:veg[i%3],roughness:.5}));const a=i/9*Math.PI*2;m.position.set(Math.cos(a)*1.5,.22,Math.sin(a)*1.5);g.add(m)}
+// embers
+const N=260,pos=new Float32Array(N*3),sp=[];
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*12;pos[i*3+1]=Math.random()*8-3;pos[i*3+2]=(Math.random()-.5)*8;sp.push(.004+Math.random()*.012)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffa04a,size:.06,transparent:true,opacity:.85}));S.add(pts);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const big=w>900;g.position.x=big?2.6:0;g.position.y=big?0:-2.9;g.scale.setScalar(big?1:.62)}
+addEventListener('resize',size);size();
+const clk=new THREE.Clock();
+(function loop(){const t=clk.getElapsedTime();g.rotation.y=t*.25+mx*.8;g.rotation.x=.25+my*.35;
+for(let i=0;i<N;i++){pos[i*3+1]+=sp[i];if(pos[i*3+1]>5){pos[i*3+1]=-3}}pg.attributes.position.needsUpdate=true;
+R.render(S,C);requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
