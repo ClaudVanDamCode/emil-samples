@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Northbyte Solutions: IT company website sample (WordPress block theme design)</title>
+<meta name="description" content="Sample design for an IT services company website, built to become a WordPress block theme: home, about, services, portfolio and contact.">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--brand:#2563eb;--brand2:#0ea5e9;--dark:#0b1220;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.note{background:#fef9c3;border-bottom:1px solid #fde68a;font-size:14px;padding:8px 0;text-align:center}
+.note button{margin-left:8px;border:1px solid #ca8a04;background:#fff;border-radius:999px;padding:2px 12px;cursor:pointer;font-size:13px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:inline-block}
+.menu{display:flex;gap:26px;align-items:center}.menu a{color:var(--ink);font-weight:500}
+.menu a:hover{color:var(--brand)}
+.btn{display:inline-block;background:var(--brand);color:#fff!important;padding:12px 22px;border-radius:10px;font-weight:600;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:#fff!important;border:1px solid rgba(255,255,255,.4)}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+.hero{background:radial-gradient(1000px 500px at 80% -10%,#1e3a8a 0,transparent 60%),var(--dark);color:#fff;padding:96px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.tag{display:inline-block;background:rgba(14,165,233,.15);color:#7dd3fc;border:1px solid rgba(125,211,252,.3);padding:4px 12px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:18px 0}
+.hero p{color:#cbd5e1;font-size:18px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.panel{background:linear-gradient(160deg,#111c33,#0b1220);border:1px solid #1e293b;border-radius:18px;padding:22px}
+.stat{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #1e293b;color:#cbd5e1}.stat:last-child{border:0}
+.stat b{color:#fff}
+.bar{height:6px;background:#1e293b;border-radius:9px;margin-top:6px}.bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+section{padding:84px 0}section.alt{background:var(--bg)}
+h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 12px;line-height:1.2}
+.lead{color:var(--muted);max-width:640px;margin:0 0 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.08)}
+.ico{width:46px;height:46px;border-radius:12px;background:#eff6ff;display:grid;place-items:center;margin-bottom:14px}
+.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.val{border-left:3px solid var(--brand);padding:6px 14px}.val b{display:block}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.proj{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+.proj .img{height:170px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.proj .txt{padding:18px}.proj small{color:var(--brand);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.proj h3{margin:4px 0 6px;font-size:18px}.proj p{margin:0;color:var(--muted);font-size:15px}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:var(--brand)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:12px;border-radius:10px}
+footer{background:var(--dark);color:#94a3b8;padding:48px 0 28px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}footer b{color:#fff}
+footer a{color:#cbd5e1;display:block;margin:4px 0}
+.sign{border-top:1px solid #1e293b;margin-top:30px;padding-top:18px;font-size:13px;text-align:center}
+.wp{display:none;position:absolute;right:8px;top:8px;background:#1d4ed8;color:#fff;font:600 11px/1.2 system-ui;padding:4px 8px;border-radius:6px;z-index:5;pointer-events:none}
+.showwp [data-wp]{position:relative;outline:2px dashed #3b82f6;outline-offset:-2px}
+.showwp [data-wp]>.wp{display:block}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.fade.in{opacity:1;transform:none}
+@media (max-width:900px){.hero .wrap,.about,.contact{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}footer .cols{grid-template-columns:1fr}}
+@media (max-width:640px){.menu{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:18px;border-bottom:1px solid var(--line)}.menu.open{display:flex}.burger{display:block}.grid3,.row2,.vals{grid-template-columns:1fr}section{padding:60px 0}.hero{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Design sample for an invented IT company. Every section maps to an editable WordPress block pattern. <button id="wpToggle" type="button">Show WordPress blocks</button></div>
+
+<nav class="top" data-wp="Header template part"><div class="wrap">
+  <a class="logo" href="#home"><i></i>Northbyte</a>
+  <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
+  <div class="menu" id="menu"><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a class="btn" href="#contact">Get a quote</a></div>
+</div></nav>
+
+<header class="hero" id="home" data-wp="Pattern: Hero banner"><div class="wrap">
+  <div>
+    <span class="tag">IT services for growing companies</span>
+    <h1>Reliable software, cloud and support from one team</h1>
+    <p>Northbyte builds web applications, moves companies to the cloud and keeps their systems running, so your people can focus on the work that earns money.</p>
+    <div class="cta"><a class="btn" href="#contact">Book a free consultation</a><a class="btn ghost" href="#portfolio">See our projects</a></div>
+  </div>
+  <div class="panel" aria-label="Example service levels">
+    <div class="stat"><span>Support response target</span><b>1 hour</b></div>
+    <div class="stat"><span>Uptime target<div class="bar"><span style="width:96%"></span></div></span><b>99.9%</b></div>
+    <div class="stat"><span>Onboarding</span><b>2 weeks</b></div>
+    <div class="stat"><span>Contract</span><b>Monthly</b></div>
+  </div>
+</div></header>
+
+<section id="about" data-wp="Page: About Us"><div class="wrap about fade">
+  <div>
+    <h2>About Northbyte</h2>
+    <p class="lead">A team of developers, cloud engineers and support staff who explain things in plain language. We start with your business goals, then choose the technology.</p>
+    <a class="btn" href="#contact">Talk to our team</a>
+  </div>
+  <div class="vals">
+    <div class="val"><b>Clear pricing</b>Fixed quotes before any work starts.</div>
+    <div class="val"><b>Security first</b>Backups, updates and access control by default.</div>
+    <div class="val"><b>One contact</b>A named person who knows your setup.</div>
+    <div class="val"><b>Documented</b>You own the code and the documentation.</div>
+  </div>
+</div></section>
+
+<section class="alt" id="services" data-wp="Page: Services (Query Loop of Service posts)"><div class="wrap">
+  <h2 class="fade">Our IT services</h2>
+  <p class="lead fade">Each service is its own editable entry in the dashboard: title, icon, short text and a link to the full page.</p>
+  <div class="grid3">
+    <div class="card fade"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><h3>Web &amp; app development</h3><p>Custom web applications, portals and APIs built for speed and easy upkeep.</p></div>
+    <div class="card fade"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M7 18a4 4 0 010-8 6 6 0 0111.5 1.5A3.5 3.5 0 0118 18z"/></svg></div><h3>Cloud migration</h3><p>Move servers and files to the cloud with a plan, a test run and no lost data.</p></div>
+    <div class="card fade"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Cyber security</h3><p>Security reviews, staff training, backups and monitoring that catch problems early.</p></div>
+    <div class="card fade"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Managed IT support</h3><p>Helpdesk, device setup and updates for a fixed monthly price per user.</p></div>
+    <div class="card fade"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><h3>Data &amp; reporting</h3><p>Dashboards that pull your numbers together so decisions take minutes.</p></div>
+    <div class="card fade"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></div><h3>IT consulting</h3><p>An honest second opinion on systems, licences and vendors before you buy.</p></div>
+  </div>
+</div></section>
+
+<section id="portfolio" data-wp="Pattern: Portfolio (Projects post type + filter)"><div class="wrap">
+  <h2 class="fade">Projects</h2>
+  <p class="lead fade">Example entries. In the finished site each project is a post you add from the dashboard, with a category for the filter.</p>
+  <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="web">Web</button><button data-f="cloud">Cloud</button><button data-f="support">Support</button></div>
+  <div class="grid3" id="projects">
+    <div class="proj fade" data-c="web"><div class="img" style="background:linear-gradient(135deg,#2563eb,#7c3aed)">Booking portal</div><div class="txt"><small>Web</small><h3>Clinic booking portal</h3><p>Online booking with reminders and a staff calendar.</p></div></div>
+    <div class="proj fade" data-c="cloud"><div class="img" style="background:linear-gradient(135deg,#0ea5e9,#14b8a6)">Cloud move</div><div class="txt"><small>Cloud</small><h3>Office server to cloud</h3><p>File shares and email moved over one weekend.</p></div></div>
+    <div class="proj fade" data-c="support"><div class="img" style="background:linear-gradient(135deg,#0f172a,#334155)">Helpdesk</div><div class="txt"><small>Support</small><h3>Retail chain helpdesk</h3><p>Devices, accounts and updates for many stores.</p></div></div>
+    <div class="proj fade" data-c="web"><div class="img" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">Shop + ERP</div><div class="txt"><small>Web</small><h3>Online shop integration</h3><p>Stock and orders synced between shop and ERP.</p></div></div>
+    <div class="proj fade" data-c="cloud"><div class="img" style="background:linear-gradient(135deg,#22c55e,#0ea5e9)">Backups</div><div class="txt"><small>Cloud</small><h3>Automated backups</h3><p>Daily off-site backups with a monthly restore test.</p></div></div>
+    <div class="proj fade" data-c="support"><div class="img" style="background:linear-gradient(135deg,#6366f1,#0ea5e9)">Onboarding</div><div class="txt"><small>Support</small><h3>New-hire laptop setup</h3><p>Ready-to-use laptops on day one for new staff.</p></div></div>
+  </div>
+</div></section>
+
+<section class="alt" id="contact" data-wp="Page: Contact Us (form plugin block)"><div class="wrap contact">
+  <div class="fade">
+    <h2>Tell us what you need</h2>
+    <p class="lead">Send a few lines about your project. We reply within one working day with questions or a fixed quote.</p>
+    <div class="vals"><div class="val"><b>Email</b><a href="#email-link">Your company email</a></div><div class="val"><b>Office hours</b>Mon to Fri, 9:00 to 18:00</div></div>
+  </div>
+  <form id="cform" class="fade" novalidate>
+    <div class="row2"><label>Name<input name="n" required></label><label>Company<input name="c"></label></div>
+    <div class="row2"><label>Email<input name="e" type="email" required></label><label>Service<select name="s"><option>Web &amp; app development</option><option>Cloud migration</option><option>Cyber security</option><option>Managed IT support</option><option>Other</option></select></label></div>
+    <label>Message<textarea name="m" rows="4" required></textarea></label>
+    <button class="btn" type="submit">Send message</button>
+    <div class="ok" id="ok">Thank you. In the live site this goes to your inbox through the form plugin (demo only, nothing was sent).</div>
+  </form>
+</div></section>
+
+<footer data-wp="Footer template part"><div class="wrap">
+  <div class="cols">
+    <div><b>Northbyte Solutions</b><p>Software, cloud and IT support for growing companies.</p></div>
+    <div><b>Company</b><a href="#about">About Us</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></div>
+    <div><b>Services</b><a href="#services">Development</a><a href="#services">Cloud</a><a href="#services">Security</a></div>
+  </div>
+  <p class="sign">Emil, Digital Assistant at WIGGEN DIGITAL (Norway), org. no. 934956605</p>
+</div></footer>
+<script>
+document.querySelectorAll('[data-wp]').forEach(function(el){var s=document.createElement('span');s.className='wp';s.textContent=el.getAttribute('data-wp');el.appendChild(s)});
+document.getElementById('wpToggle').onclick=function(){var on=document.body.classList.toggle('showwp');this.textContent=on?'Hide WordPress blocks':'Show WordPress blocks'};
+var menu=document.getElementById('menu');document.getElementById('burger').onclick=function(){menu.classList.toggle('open')};
+menu.querySelectorAll('a').forEach(function(a){a.onclick=function(){menu.classList.remove('open')}});
+document.querySelectorAll('#filters button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('#projects .proj').forEach(function(p){p.style.display=(f==='all'||p.dataset.c===f)?'':'none'})}});
+document.getElementById('cform').onsubmit=function(e){e.preventDefault();var ok=true;this.querySelectorAll('[required]').forEach(function(i){var v=i.value.trim();var bad=!v||(i.type==='email'&&v.indexOf('@')<1);i.style.borderColor=bad?'#ef4444':'';if(bad)ok=false});if(ok){document.getElementById('ok').style.display='block';this.reset()}};
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.fade').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.fade').forEach(function(el){el.classList.add('in')})}
+</script>
+</body>
+</html>
