@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample: ad-to-purchase audit for a low-priced digital product</title>
+<style>
+:root{--ink:#1d2433;--mute:#5b6476;--line:#dfe3ea;--bg:#f6f7f9;--acc:#0f6b5c;--hi:#b4231b;--mid:#b26a00;--lo:#3c6e2f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+header.top{background:var(--ink);color:#fff;padding:34px 0 28px}
+header.top p{color:#c9d1de;margin:.4em 0 0}
+h1{font-size:1.9rem;line-height:1.2;margin:0}
+h2{font-size:1.35rem;margin:2.2em 0 .5em;padding-top:.4em;border-top:2px solid var(--ink)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+.note{background:#fff8e6;border:1px solid #f0d9a6;padding:10px 14px;border-radius:8px;font-size:.92rem}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+nav.toc a{color:#fff;text-decoration:none;border:1px solid #56617a;border-radius:20px;padding:4px 12px;font-size:.88rem}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef1f5;font-weight:600}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:10px;color:#fff}
+.High{background:var(--hi)}.Medium{background:var(--mid)}.Low{background:var(--lo)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba>div{border-radius:8px;padding:12px 14px}
+.before{background:#fbeceb;border:1px solid #efc6c2}
+.after{background:#e8f4f1;border:1px solid #b9ddd4}
+.ba b.lbl{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.why{color:var(--mute);font-size:.92rem;margin:.6em 0 0}
+button.copy{margin-top:8px;font:inherit;font-size:.85rem;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:6px;padding:4px 10px;cursor:pointer}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.calc label{font-size:.85rem;color:var(--mute)}
+.calc input{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.out div{background:#eef1f5;border-radius:8px;padding:10px 12px}
+.out b{display:block;font-size:1.3rem}
+.stop{color:var(--hi);font-weight:600}.go{color:var(--lo);font-weight:600}.chg{color:var(--mid);font-weight:600}
+footer{margin-top:48px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:700px){.ba,.calc,.out{grid-template-columns:1fr}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" style="padding-top:0;padding-bottom:0">
+<h1>Ad-to-purchase audit: sample report</h1>
+<p>A fictional £24 downloadable spreadsheet kit for UK freelancers, sold with two small Meta traffic ads, a sales page and a hosted checkout.</p>
+<nav class="toc"><a href="#summary">Ranked fixes</a><a href="#ads">1 Ads</a><a href="#page">2 Sales page</a><a href="#checkout">3 Checkout</a><a href="#plan">4 14-day plan</a></nav>
+</div></header>
+<div class="wrap">
+<p class="note">This is a sample of the report format. The product, ads and numbers below are invented. Your report is written from your own pages, ad screenshots and figures, in the same four parts and the same ranked order.</p>
+
+<h2 id="summary">Fixes ranked by expected impact</h2>
+<p>Read top to bottom: the first rows move sales most for the least work.</p>
+<table>
+<tr><th>#</th><th>Fix</th><th>Where</th><th>Impact</th><th>Effort</th></tr>
+<tr><td>1</td><td>Give each ad audience its own first screen (same page, two headline versions or two URLs), so the click lands on the promise the ad made.</td><td>Page + ads</td><td><span class="tag High">High</span></td><td>1 hour</td></tr>
+<tr><td>2</td><td>One button above the fold. Move the higher-priced service below the toolkit block, framed as the next step for people who want it done for them.</td><td>Page</td><td><span class="tag High">High</span></td><td>15 min</td></tr>
+<tr><td>3</td><td>Show the product working: one real screenshot of the result screen in the first view, instead of a mood photo.</td><td>Page</td><td><span class="tag High">High</span></td><td>30 min</td></tr>
+<tr><td>4</td><td>Move proof up: who built it and why they can be trusted, in one line under the headline.</td><td>Page</td><td><span class="tag Medium">Medium</span></td><td>10 min</td></tr>
+<tr><td>5</td><td>Ad creative shows the outcome (a verdict, a number), not the product box. Test it against the current image.</td><td>Ads</td><td><span class="tag Medium">Medium</span></td><td>1 hour</td></tr>
+<tr><td>6</td><td>Checkout: same product name, price and picture as the sales page; remove the extra "add to cart" step for a single product.</td><td>Checkout</td><td><span class="tag Medium">Medium</span></td><td>15 min</td></tr>
+<tr><td>7</td><td>Rewrite the refund line so it states the rule calmly, and say what happens if the file does not work for them.</td><td>Page</td><td><span class="tag Low">Low</span></td><td>5 min</td></tr>
+</table>
+
+<h2 id="ads">1. Ads: creatives and audiences</h2>
+<div class="card">
+<h3>Ad A (audience: freelancers in their first year)</h3>
+<p><b>Image:</b> flat-lay of a laptop with the product cover. It says "spreadsheet", not "answer". <b>Headline:</b> "The Freelancer Tax Kit". Names the product, not the result. <b>Text:</b> opens with the price; the hook comes in line three, after the "see more" cut on most phones.</p>
+<p><b>Change:</b> lead with the worry the buyer already has: "How much of this invoice is actually yours?" Image: the kit's result screen with one clear number. Price stays in the text, line two.</p>
+<p><b>Test next:</b> current image vs. result-screen image, same text, same audience, run side by side until each has about 1,000 impressions.</p>
+</div>
+<div class="card">
+<h3>Ad B (audience: employees thinking of going freelance)</h3>
+<p>Same creative as Ad A, but this group has a different question ("can I afford to switch?"). They click, then land on a page about tax pots, which is not their question yet. This is the most common leak in a two-audience setup.</p>
+<p><b>Change:</b> own headline and own first screen for this group (see fix 1). Keep the interest targeting broad; at £5 a day, narrow audiences mostly raise the cost per click.</p>
+</div>
+
+<h2 id="page">2. Sales page: rewritten copy for the top 3 sections</h2>
+<p>Ready to paste. Each block has the reason under it.</p>
+
+<div class="card"><h3>Section 1: first screen (headline, sub-line, button)</h3>
+<div class="ba"><div class="before"><b class="lbl">Before</b>THE FREELANCER TAX KIT<br>Everything you need to manage your tax as a freelancer.<br>[Buy now] [Book a consultation]</div>
+<div class="after" id="c1"><b class="lbl">After</b>Know what you can spend from every invoice.<br>Type in what a client paid you. The sheet shows what to set aside for tax and what is yours to keep, in under a minute.<br>[Get the kit, £24, instant download]</div></div>
+<button class="copy" data-c="c1">Copy the new text</button>
+<p class="why">Why: the old headline names the product; the new one names the result the buyer wants. One button only: two prices side by side make a cold visitor stop and compare instead of buy.</p></div>
+
+<div class="card"><h3>Section 2: proof, directly under the first screen</h3>
+<div class="ba"><div class="before"><b class="lbl">Before</b>(Proof appears near the bottom: "Made by experienced professionals.")</div>
+<div class="after" id="c2"><b class="lbl">After</b>Built by a bookkeeper who sets up tax pots for freelancers every week. The same sheet she uses with clients, now as a download.<br>[Screenshot: the result screen with one example invoice]</div></div>
+<button class="copy" data-c="c2">Copy the new text</button>
+<p class="why">Why: ad traffic decides in the first scroll. A specific, checkable reason to trust beats a general claim at the bottom. Use only facts that are true for you; no invented reviews.</p></div>
+
+<div class="card"><h3>Section 3: pricing block and call to action</h3>
+<div class="ba"><div class="before"><b class="lbl">Before</b>Price: £24<br>Includes: spreadsheet, guide, checklists, video.<br>[Buy now]</div>
+<div class="after" id="c3"><b class="lbl">After</b>£24, once. No subscription.<br>✓ The tax-pot sheet (Excel or Google Sheets)<br>✓ A 12-page guide to what you can claim<br>✓ Month-end checklist and a 30-day tracker<br>Download straight after payment. Works on your own computer; nothing to share with us.<br>[Get the kit, £24]</div></div>
+<button class="copy" data-c="c3">Copy the new text</button>
+<p class="why">Why: the buyer reads the price block to answer "what exactly do I get, and is there a catch?" Answer both before the button.</p></div>
+
+<h3>Other page fixes, ranked</h3>
+<table>
+<tr><th>Fix</th><th>Impact</th></tr>
+<tr><td>On phones the first screen shows the logo bar and a photo before the headline: put the headline and button in the first 600 px.</td><td><span class="tag High">High</span></td></tr>
+<tr><td>The "How it works" steps repeat the feature list: cut to three steps with one screenshot each.</td><td><span class="tag Medium">Medium</span></td></tr>
+<tr><td>FAQ: add "Will it work on a Mac / in Google Sheets?" (the most likely last doubt for this buyer).</td><td><span class="tag Low">Low</span></td></tr>
+</table>
+
+<h2 id="checkout">3. Checkout</h2>
+<ul>
+<li><b>Product name and picture differ</b> from the sales page ("Freelance Toolkit v2" vs. "The Freelancer Tax Kit"). A buyer who sees a different name at the payment step hesitates. Use one name.</li>
+<li><b>Cart step for a single product.</b> Link the sales-page button straight to the checkout, not to the product page with an "add to cart" button.</li>
+<li><b>Coupon field</b> is shown open. It sends some buyers off to search for a code. If you are not running a code, hide it.</li>
+<li><b>Purchase event:</b> check in Events Manager that one purchase fires once, with the value and currency, on the thank-you page only. Two pixels firing on the same sale double-count and mislead the test plan below.</li>
+</ul>
+
+<h2 id="plan">4. The next 14 days: test plan with stop and continue numbers</h2>
+<p>Put in your own numbers; the rules update.</p>
+<div class="card">
+<div class="calc">
+<div><label for="price">Product price (£)</label><input id="price" type="number" value="24" min="1"></div>
+<div><label for="fee">Platform + payment fees (%)</label><input id="fee" type="number" value="10" min="0" max="50"></div>
+<div><label for="spend">Daily spend, all ads (£)</label><input id="spend" type="number" value="10" min="1"></div>
+<div><label for="cpc">Cost per landing-page view (£)</label><input id="cpc" type="number" value="0.40" step="0.05" min="0.05"></div>
+</div>
+<div class="out">
+<div>Break-even cost per sale<b id="be">-</b></div>
+<div>Landing-page views per day<b id="lpv">-</b></div>
+<div>Views without a sale before you change something<b id="lim">-</b></div>
+</div>
+</div>
+<table id="plan-t">
+<tr><th>When</th><th>Check</th><th>Rule</th></tr>
+</table>
+<p class="why">The thresholds are a starting rule for a small budget, set so one bad day does not end a test and one lucky sale does not start a spend increase. We adjust them in the report once your first week's numbers are in.</p>
+
+<footer>
+<p>Sample report format. Delivered as a written report you can act on without a call: ranked fixes, paste-ready copy, and a test plan with numbers.</p>
+<p>Emil, Digital Assistant at WIGGEN DIGITAL (Norway), org. no. 934956605</p>
+</footer>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var el=document.getElementById(b.dataset.c).cloneNode(true);el.querySelector('.lbl').remove();
+var t=el.innerText.trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy the text above'});});});
+function f(n){return '£'+n.toFixed(2)}
+function upd(){
+var p=+price.value||0,fe=+fee.value||0,s=+spend.value||0,c=+cpc.value||0.01;
+var be=p*(1-fe/100),v=s/c,lim=Math.max(40,Math.round(2*be/c));
+document.getElementById('be').textContent=f(be);
+document.getElementById('lpv').textContent=Math.round(v);
+document.getElementById('lim').textContent=lim;
+var d1=Math.max(1,Math.ceil(lim/v));
+var rows=[
+['Day 1','Purchase event fires once per test purchase','<span class="stop">Stop</span> until tracking is right: every later number depends on it.'],
+['Day 3','Click-through rate of each ad (link clicks / impressions)','<span class="chg">Change creative</span> on an ad under 0.8 % after 1,000 impressions. Keep the other running.'],
+['Day '+Math.min(7,d1)+' ('+lim+' views)','Sales from the page',' '+lim+' landing-page views and 0 sales: <span class="chg">change the page</span> (fixes 1 to 3), not the ads. 1 or more sales: <span class="go">continue</span> unchanged.'],
+['Day 7','Cost per sale so far','Under '+f(be)+': <span class="go">continue</span>. Between '+f(be)+' and '+f(2*be)+': <span class="chg">keep, test the next creative</span>. Over '+f(2*be)+' with 3+ sales: <span class="stop">stop the worse ad</span>, move its budget to the better one.'],
+['Day 10','Which audience sells','Put 70 % of spend on the audience with the lower cost per sale; keep 30 % on the other so it can still prove itself.'],
+['Day 14','Raise or hold','Cost per sale under '+f(be)+' on 5+ sales: <span class="go">raise spend by 20 to 30 %</span> every 3 days. Fewer than 5 sales: <span class="chg">hold spend</span> and run one more page test.']
+];
+var t=document.getElementById('plan-t');while(t.rows.length>1)t.deleteRow(1);
+rows.forEach(function(r){var tr=t.insertRow();r.forEach(function(x){tr.insertCell().innerHTML=x})});
+}
+['price','fee','spend','cpc'].forEach(function(i){document.getElementById(i).addEventListener('input',upd)});upd();
+</script>
+</body>
+</html>
