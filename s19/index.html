@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Brekko: waitlist landing page sample (3D pouch, scroll story)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f7f1e8;--bg2:#efe5d6;--ink:#2a1a12;--mute:#7a6556;--acc:#5a3220;--acc2:#b9773f;--line:rgba(42,26,18,.12);--card:rgba(255,252,247,.86)}
+body.coffee{--acc:#3d2b1f;--acc2:#c08a52}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .6s}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(48px,8vw,104px);font-weight:800}
+h2{font-size:clamp(34px,5vw,60px);font-weight:800;margin-bottom:18px}
+h3{font-size:22px;font-weight:700;margin-bottom:6px}
+a{color:inherit}
+#stage{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;transition:background .3s}
+nav.solid{background:rgba(247,241,232,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:26px;letter-spacing:-.03em;text-decoration:none}
+.logo i{font-style:normal;color:var(--acc2)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff7ee;border:0;border-radius:999px;padding:16px 28px;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .6s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,26,18,.22)}
+.btn.sm{padding:11px 20px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+main{position:relative;z-index:1}
+section{min-height:100vh;display:flex;align-items:center;padding:110px 28px 80px}
+.col{width:min(560px,48%);margin-left:max(28px,calc((100vw - 1180px)/2))}
+.kicker{display:inline-block;font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin-bottom:16px}
+.lede{font-size:20px;color:var(--mute);margin:22px 0 32px;max-width:30em}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:14px;backdrop-filter:blur(6px)}
+.pains{display:grid;gap:12px;margin-top:10px}
+.pains .card{display:flex;gap:16px;align-items:flex-start;margin:0}
+.pains b{font:800 28px "Bricolage Grotesque";color:var(--acc2);min-width:44px}
+.flav{display:flex;gap:10px;margin:22px 0}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:10px 18px;font:600 15px Inter;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.steps .card{margin:0;text-align:center;padding:18px 10px}
+.steps svg{width:38px;height:38px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps span{display:block;font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600}
+.ph{color:var(--acc2)}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.count div{background:var(--ink);color:var(--bg);border-radius:18px;padding:18px 6px;text-align:center}
+.count b{display:block;font:800 clamp(30px,4vw,46px) "Bricolage Grotesque";font-variant-numeric:tabular-nums}
+.count small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+form label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input{width:100%;padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fffdf9;font:16px Inter;color:var(--ink)}
+input:focus{outline:2px solid var(--acc2);border-color:transparent}
+.err{color:#a3361b;font-size:14px;min-height:20px;margin-top:6px}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok.show{display:block}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc2)}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--mute);margin-top:8px}
+.insta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.insta div{aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,var(--acc2),var(--acc));display:grid;place-items:center;color:#fff7ee;font-size:12px;text-align:center;padding:8px}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rev.in{opacity:1;transform:none}
+#sticky{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:none;justify-content:center;transform:translateY(140%);transition:transform .35s}
+#sticky.show{transform:none}
+#sticky .btn{width:100%;justify-content:center;box-shadow:0 12px 30px rgba(42,26,18,.3)}
+footer{position:relative;z-index:1;padding:40px 28px 110px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.sig{margin-top:14px;font-size:13px}
+/* Shopify sections overlay */
+body.shop [data-sec]{outline:2px dashed var(--acc2);outline-offset:-10px;position:relative}
+body.shop [data-sec]::before{content:attr(data-sec);position:absolute;top:16px;right:16px;background:var(--acc2);color:#fff;font:600 12px ui-monospace,monospace;padding:6px 10px;border-radius:8px;z-index:5}
+#shopbtn{position:fixed;left:16px;bottom:16px;z-index:41}
+@media (max-width:900px){
+ section{padding:96px 20px 70px;align-items:flex-start}
+ .col{width:100%;margin:0}
+ #hero{min-height:100svh;flex-direction:column;justify-content:flex-start}
+ #hero .col{margin-top:52vh}
+ h1{font-size:clamp(44px,13vw,64px)}
+ .lede{font-size:18px;margin:16px 0 24px}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ nav{padding:14px 18px}
+ nav .btn{display:none}
+ #sticky{display:flex}
+ #shopbtn{bottom:auto;top:14px;right:14px;left:auto;padding:8px 14px;font-size:12px;background:var(--bg)}
+ section:not(#hero){padding-top:44vh}
+ section:not(#hero) .col{background:var(--card);border-radius:24px;padding:22px;backdrop-filter:blur(8px)}
+}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<nav id="nav"><a class="logo" href="#hero">brek<i>ko</i></a><a class="btn sm" href="#join">Join the waitlist</a></nav>
+<button id="shopbtn" class="btn sm ghost" type="button">Show Shopify sections</button>
+
+<main>
+<section id="hero" data-sec="sections/plx-hero.liquid" data-rot="hero">
+ <div class="col rev">
+  <span class="kicker">Breakfast shake · launching soon</span>
+  <h1>Breakfast, in one pour.</h1>
+  <p class="lede">A cereal-based protein shake in a spout pouch. Tear, pour into milk, shake, go. Made for the mornings you usually skip.</p>
+  <div class="cta-row"><a class="btn" href="#join">Join the waitlist</a><span class="note">Name and WhatsApp or email. Nothing else.</span></div>
+ </div>
+</section>
+
+<section id="problem" data-sec="sections/plx-problem.liquid" data-rot="problem">
+ <div class="col rev">
+  <span class="kicker">The morning problem</span>
+  <h2>Up late. Out the door. Empty till lunch.</h2>
+  <div class="pains">
+   <div class="card"><b>01</b><div><h3>No time to cook</h3><p class="note">Ten minutes of sleep wins over ten minutes at the stove.</p></div></div>
+   <div class="card"><b>02</b><div><h3>Grab-and-go is sugar</h3><p class="note">Biscuits and sweet coffee feel quick and leave you hungry by eleven.</p></div></div>
+   <div class="card"><b>03</b><div><h3>Shakes feel like the gym</h3><p class="note">Tubs and scoops are for workouts, not for a normal Tuesday.</p></div></div>
+  </div>
+  <p style="margin-top:22px"><a class="btn" href="#join">Join the waitlist</a></p>
+ </div>
+</section>
+
+<section id="product" data-sec="sections/plx-flavours.liquid" data-rot="product">
+ <div class="col rev">
+  <span class="kicker">The product</span>
+  <h2>Two flavours. One pouch.</h2>
+  <p class="lede" id="flavtext">Cocoa: rich, dark, not too sweet. Real cereal body, so it drinks like breakfast and not like dessert.</p>
+  <div class="flav" role="group" aria-label="Choose a flavour">
+   <button class="chip" type="button" data-flav="cocoa" aria-pressed="true">Cocoa</button>
+   <button class="chip" type="button" data-flav="coffee" aria-pressed="false">Coffee</button>
+  </div>
+  <div class="card"><p class="note">Tap a flavour: the pouch turns and swaps its label. In the Shopify build each flavour is a block in the theme editor (name, colour, label image, copy), so a third flavour is added without code.</p></div>
+  <p style="margin-top:22px"><a class="btn" href="#join">Join the waitlist</a></p>
+ </div>
+</section>
+
+<section id="how" data-sec="sections/plx-how.liquid" data-rot="how">
+ <div class="col rev">
+  <span class="kicker">How it works</span>
+  <h2>Tear. Pour. Shake. Go.</h2>
+  <div class="steps">
+   <div class="card"><svg viewBox="0 0 40 40"><path d="M8 12h24M12 12l3-5h10l3 5M10 12v20h20V12"/></svg><span>Tear</span><p class="note">Open the top.</p></div>
+   <div class="card"><svg viewBox="0 0 40 40"><path d="M14 6h12v8l-6 6-6-6zM12 24h16l-2 12H14z"/></svg><span>Pour</span><p class="note">Into cold milk.</p></div>
+   <div class="card"><svg viewBox="0 0 40 40"><path d="M13 8h14v24H13zM8 14l-3 3 3 3M32 20l3 3-3 3"/></svg><span>Shake</span><p class="note">Ten seconds.</p></div>
+   <div class="card"><svg viewBox="0 0 40 40"><path d="M8 20h20M22 13l7 7-7 7"/></svg><span>Go</span><p class="note">Out the door.</p></div>
+  </div>
+  <p style="margin-top:22px"><a class="btn" href="#join">Join the waitlist</a></p>
+ </div>
+</section>
+
+<section id="label" data-sec="sections/plx-nutrition.liquid" data-rot="label">
+ <div class="col rev">
+  <span class="kicker">Nutrition label</span>
+  <h2>Only what the label says.</h2>
+  <p class="lede">The pouch turns to show the back. Every number below comes from your lab-verified label: the sample shows the layout only, with placeholders.</p>
+  <div class="card">
+   <table>
+    <tr><td>Per pouch (serving size)</td><td class="ph">[g]</td></tr>
+    <tr><td>Energy</td><td class="ph">[kcal]</td></tr>
+    <tr><td>Protein</td><td class="ph">[g]</td></tr>
+    <tr><td>Carbohydrate</td><td class="ph">[g]</td></tr>
+    <tr><td>of which sugars</td><td class="ph">[g]</td></tr>
+    <tr><td>Fat</td><td class="ph">[g]</td></tr>
+    <tr><td>Dietary fibre</td><td class="ph">[g]</td></tr>
+   </table>
+   <p class="note" style="margin-top:10px">Values are entered in the theme editor; no claim appears on the page that is not on the printed label.</p>
+  </div>
+  <p style="margin-top:22px"><a class="btn" href="#join">Join the waitlist</a></p>
+ </div>
+</section>
+
+<section id="launch" data-sec="sections/plx-countdown.liquid" data-rot="launch">
+ <div class="col rev">
+  <span class="kicker">Launch</span>
+  <h2>First pouches ship on launch day.</h2>
+  <div class="count" id="count" data-launch="2027-02-01T07:00:00">
+   <div><b id="cd-d">00</b><small>days</small></div><div><b id="cd-h">00</b><small>hours</small></div><div><b id="cd-m">00</b><small>min</small></div><div><b id="cd-s">00</b><small>sec</small></div>
+  </div>
+  <p class="note">A real date set in the theme editor. No fake timers, no "only 3 left".</p>
+ </div>
+</section>
+
+<section id="join" data-sec="sections/plx-waitlist.liquid ({% form 'customer' %})" data-rot="join">
+ <div class="col rev">
+  <span class="kicker">Waitlist</span>
+  <h2>Be first in line.</h2>
+  <div class="card">
+   <form id="wl" novalidate>
+    <label for="wl-name">Your name</label>
+    <input id="wl-name" name="name" autocomplete="given-name" placeholder="Asha">
+    <label for="wl-contact">WhatsApp number or email</label>
+    <input id="wl-contact" name="contact" inputmode="email" autocomplete="email" placeholder="98765 43210 or asha@mail.example">
+    <div class="err" id="wl-err" role="alert"></div>
+    <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:6px">Join the waitlist</button>
+    <p class="note" style="margin-top:10px">We message you once, on launch day. In the Shopify build this saves a customer tagged "waitlist" plus the flavour they looked at.</p>
+   </form>
+   <div class="ok" id="wl-ok"><h3>You're on the list.</h3><p class="note" id="wl-oktext">We'll message you on launch day.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" data-sec="sections/plx-faq.liquid" data-rot="faq">
+ <div class="col rev">
+  <span class="kicker">FAQ</span>
+  <h2>Questions</h2>
+  <details><summary>What do I mix it with?</summary><p>Cold milk or a plant milk. Pour, close, shake for ten seconds.</p></details>
+  <details><summary>Is it a meal replacement?</summary><p>It is a breakfast. The label shows exactly what is in one pouch.</p></details>
+  <details><summary>Where do you deliver first?</summary><p>The launch city first. Waitlist members hear first when we add more.</p></details>
+  <details><summary>Will you spam me?</summary><p>No. One message on launch day, and you can leave the list with one reply.</p></details>
+  <div class="insta" aria-label="Instagram feed placeholder"><div>Instagram post</div><div>Instagram post</div><div>Instagram post</div></div>
+  <p style="margin-top:18px"><a class="btn ghost" href="#instagram">Follow on Instagram</a></p>
+ </div>
+</section>
+</main>
+
+<div id="sticky"><a class="btn" href="#join">Join the waitlist</a></div>
+
+<footer>
+ <p>Sample page with a fictional brand, built to show the scroll story, the 3D pouch and the waitlist flow. Pouch, labels and copy are placeholders.</p>
+ <p class="sig">Emil, Digital Assistant at WIGGEN DIGITAL (Norway), org. no. 934956605</p>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const FL={cocoa:{name:'COCOA',bg:'#5a3220',ink:'#f7e9d7',acc:'#e3a86b',text:'Cocoa: rich, dark, not too sweet. Real cereal body, so it drinks like breakfast and not like dessert.'},
+ coffee:{name:'COFFEE',bg:'#c9a27a',ink:'#2a1a12',acc:'#3d2b1f',text:'Coffee: a strong brewed-coffee taste with the same cereal body. Your coffee and your breakfast in one pour.'}};
+let flav='cocoa';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function frontTex(f){const c=document.createElement('canvas');c.width=512;c.height=768;const x=c.getContext('2d');const d=FL[f];
+ x.fillStyle=d.bg;x.fillRect(0,0,512,768);
+ x.fillStyle=d.acc;x.beginPath();x.arc(256,520,250,0,Math.PI*2);x.globalAlpha=.25;x.fill();x.globalAlpha=1;
+ x.fillStyle=d.ink;x.textAlign='center';x.font='800 96px "Bricolage Grotesque", sans-serif';x.fillText('brekko',256,250);
+ x.font='600 26px Inter, sans-serif';x.fillText('PROTEIN BREAKFAST SHAKE',256,300);
+ x.fillStyle=d.acc;x.fillRect(146,340,220,6);
+ x.fillStyle=d.ink;x.font='800 64px "Bricolage Grotesque", sans-serif';x.fillText(d.name,256,440);
+ x.font='500 24px Inter, sans-serif';x.fillText('tear · pour · shake · go',256,620);x.fillText('60 g',256,670);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+function backTex(f){const c=document.createElement('canvas');c.width=512;c.height=768;const x=c.getContext('2d');const d=FL[f];
+ x.fillStyle=d.bg;x.fillRect(0,0,512,768);x.fillStyle='#fffaf2';x.fillRect(56,150,400,470);
+ x.fillStyle='#2a1a12';x.font='800 34px Inter, sans-serif';x.textAlign='left';x.fillText('Nutrition',80,205);
+ x.fillRect(80,222,352,6);x.font='500 22px Inter, sans-serif';
+ ['Serving','Energy','Protein','Carbohydrate','  sugars','Fat','Fibre'].forEach((r,i)=>{const y=270+i*44;x.fillText(r,80,y);x.textAlign='right';x.fillText('[ ]',432,y);x.textAlign='left';x.fillRect(80,y+14,352,1)});
+ x.fillStyle=d.ink;x.textAlign='center';x.font='600 22px Inter, sans-serif';x.fillText('values from your verified label',256,680);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+
+const cv=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,0,9);
+S.add(new THREE.HemisphereLight(0xfff4e6,0x6b4a35,1.6));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(3,4,6);S.add(dl);
+const rim=new THREE.DirectionalLight(0xffd8a8,1);rim.position.set(-4,1,-3);S.add(rim);
+
+// pillow-shaped pouch: a segmented box squeezed to zero thickness at its edges
+const W=1.7,H=2.5,D=.5;const geo=new THREE.BoxGeometry(W,H,D,24,32,4);const p=geo.attributes.position;
+for(let i=0;i<p.count;i++){const x=p.getX(i)/(W/2),y=p.getY(i)/(H/2);const f=Math.pow(Math.max(0,1-Math.pow(Math.abs(x),6)),.45)*Math.pow(Math.max(0,1-Math.pow(Math.abs(y),5)),.5);p.setZ(i,p.getZ(i)*(.06+.94*f));}
+geo.computeVertexNormals();
+const side=new THREE.MeshStandardMaterial({color:FL.cocoa.bg,roughness:.45,metalness:.1});
+const front=new THREE.MeshStandardMaterial({map:frontTex('cocoa'),roughness:.38,metalness:.08});
+const back=new THREE.MeshStandardMaterial({map:backTex('cocoa'),roughness:.42,metalness:.05});
+const pouch=new THREE.Mesh(geo,[side,side,side,side,front,back]);
+const spout=new THREE.Group();
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.22,28),new THREE.MeshStandardMaterial({color:0xf2ece4,roughness:.3}));
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.3,28),new THREE.MeshStandardMaterial({color:0xe9a45e,roughness:.35}));cap.position.y=.25;
+spout.add(neck,cap);spout.position.set(.45,H/2+.08,0);
+const G=new THREE.Group();G.add(pouch,spout);S.add(G);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.1,40),new THREE.MeshBasicMaterial({color:0x2a1a12,transparent:true,opacity:.12}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.75;S.add(shadow);
+
+// scroll targets per section: rotation y, x tilt
+const TG={hero:[-.35,.08],problem:[.5,.15],product:[-.2,.05],how:[.9,-.1],label:[Math.PI,.05],launch:[Math.PI*2-.3,.1],join:[Math.PI*2+.25,0],faq:[Math.PI*2-.4,.1]};
+let tgt=TG.hero,spin=0,ry=TG.hero[0],rx=0,px=0,py=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tgt=TG[e.target.dataset.rot]||tgt;
+ if(e.target.id==='launch'&&flav==='cocoa')setFlav('coffee',true)}}),{rootMargin:'-50% 0px -50% 0px',threshold:0});
+document.querySelectorAll('[data-rot]').forEach(s=>io.observe(s));
+addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];px=t.clientX/innerWidth-.5;py=t.clientY/innerHeight-.5},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){px=Math.max(-.5,Math.min(.5,e.gamma/60));py=Math.max(-.5,Math.min(.5,(e.beta-45)/90))}});
+
+// flavour swap: full turn, label swapped while the pouch is edge-on
+let swapAt=null,pending=null;
+function setFlav(f,auto){if(f===flav)return;flav=f;document.body.classList.toggle('coffee',f==='coffee');
+ document.querySelectorAll('[data-flav]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.flav===f));
+ document.getElementById('flavtext').textContent=FL[f].text;
+ pending=f;spin+=Math.PI*2;swapAt=spin-Math.PI*1.5;}
+document.querySelectorAll('[data-flav]').forEach(b=>b.addEventListener('click',()=>setFlav(b.dataset.flav)));
+let spun=0;
+function applyFlav(f){front.map.dispose();back.map.dispose();front.map=frontTex(f);back.map=backTex(f);side.color.set(FL[f].bg);front.needsUpdate=back.needsUpdate=true}
+
+let mobile=false;
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();mobile=w<=900}
+addEventListener('resize',size);size();if(mobile){G.scale.setScalar(.58);G.position.x=0}else{G.scale.setScalar(.9);G.position.x=2.65}
+const clk=new THREE.Clock();
+function loop(){const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
+ const k=reduce?1:1-Math.pow(.02,dt);
+ spun+= (spin-spun)*k;if(pending&&spun>=swapAt){applyFlav(pending);pending=null}
+ ry+=((tgt[0]+spun+px*.7)-ry)*k;rx+=((tgt[1]+py*.4)-rx)*k;
+ G.rotation.set(rx,ry,Math.sin(t*.8)*.03);const bob=reduce?0:Math.sin(t*1.3)*.06;
+ // desktop: pouch on the right; mobile: big in the hero, then docks small to the top right
+ const sc=scrollY/innerHeight;let x,y,s;
+ if(!mobile){x=2.65;y=-.1;s=.9}else{const d=Math.min(1,sc*1.4);x=0;y=.95+d*.4;s=.58-d*.16}
+ G.position.x+=(x-G.position.x)*k;G.position.y=bob+y;G.scale.setScalar(G.scale.x+(s-G.scale.x)*k);
+ shadow.position.x=G.position.x;shadow.position.y=G.position.y-1.75*G.scale.x;shadow.scale.setScalar(G.scale.x);
+ R.render(S,C);requestAnimationFrame(loop)}
+document.fonts.ready.then(()=>{applyFlav('cocoa');loop()});
+
+// reveal, nav, sticky button
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+const nav=document.getElementById('nav'),st=document.getElementById('sticky'),join=document.getElementById('join');
+let joinVis=false;new IntersectionObserver(es=>{joinVis=es[0].isIntersecting;tick()},{threshold:.2}).observe(join);
+function tick(){nav.classList.toggle('solid',scrollY>40);st.classList.toggle('show',scrollY>innerHeight*.6&&!joinVis)}
+addEventListener('scroll',tick,{passive:true});tick();
+
+// countdown to a real date
+const cd=document.getElementById('count'),L=new Date(cd.dataset.launch).getTime();
+function cdt(){let s=Math.max(0,Math.floor((L-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+ ['d','h','m','s'].forEach((u,i)=>document.getElementById('cd-'+u).textContent=String(v[i]).padStart(2,'0'))}
+cdt();setInterval(cdt,1000);
+
+// waitlist: name + WhatsApp number or email
+document.getElementById('wl').addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('wl-name').value.trim(),c=document.getElementById('wl-contact').value.trim(),err=document.getElementById('wl-err');
+ const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c),digits=c.replace(/[\s\-+()]/g,''),isPhone=/^\d{10,13}$/.test(digits);
+ if(!n){err.textContent='Please add your name.';return}
+ if(!isMail&&!isPhone){err.textContent='Please add a WhatsApp number (10 digits) or an email address.';return}
+ err.textContent='';document.getElementById('wl').style.display='none';
+ document.getElementById('wl-oktext').textContent='Thanks, '+n+'. We will message you on '+(isMail?'email':'WhatsApp')+' on launch day. You looked at: '+FL[flav].name.toLowerCase()+'.';
+ document.getElementById('wl-ok').classList.add('show')});
+
+document.getElementById('shopbtn').addEventListener('click',e=>{const on=document.body.classList.toggle('shop');e.target.textContent=on?'Hide Shopify sections':'Show Shopify sections'});
+</script>
+</body>
+</html>
