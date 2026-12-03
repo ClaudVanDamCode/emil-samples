@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample: full website audit (issue sheet, keyword sheet, conversion analysis)</title>
+<style>
+:root{--ink:#1b2230;--mute:#5b6476;--line:#dfe3ea;--bg:#f6f7f9;--acc:#1d5fae;--crit:#7d0f0a;--hi:#c0392b;--mid:#b26a00;--lo:#3c6e2f}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 60px}
+.top{background:var(--ink);color:#fff;padding:32px 0 24px}
+.top .wrap{padding-top:0;padding-bottom:0}
+.top p{color:#c9d1de;margin:.4em 0 0}
+h1{font-size:1.85rem;line-height:1.2;margin:0}
+h2{font-size:1.3rem;margin:2.2em 0 .5em;padding-top:.4em;border-top:2px solid var(--ink)}
+h3{font-size:1.02rem;margin:1.3em 0 .4em}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+nav.toc a{color:#fff;text-decoration:none;border:1px solid #56617a;border-radius:20px;padding:4px 12px;font-size:.86rem}
+.note{background:#fff8e6;border:1px solid #f0d9a6;padding:10px 14px;border-radius:8px;font-size:.92rem}
+.score{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+.score div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.score b{display:block;font-size:1.6rem}
+.score span{font-size:.82rem;color:var(--mute)}
+.score span.tag{color:#fff;font-size:.75rem}
+td:first-child{white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button,.dl{font:inherit;font-size:.85rem;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dl{border-color:var(--acc);color:var(--acc);font-weight:600}
+.sheet{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);border-right:1px solid #eef0f4;vertical-align:top}
+th{background:#eef1f5;font-weight:600;position:sticky;top:0;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:10px;color:#fff;white-space:nowrap}
+.Critical{background:var(--crit)}.High{background:var(--hi)}.Medium{background:var(--mid)}.Low{background:var(--lo)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.funnel{display:grid;gap:6px}
+.funnel .row{display:grid;grid-template-columns:220px 1fr 90px;gap:10px;align-items:center}
+.bar{height:22px;background:#dbe6f4;border-radius:4px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:4px}
+.leak{color:var(--hi);font-weight:600}
+.why{color:var(--mute);font-size:.9rem}
+footer{margin-top:46px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:760px){.score{grid-template-columns:repeat(2,1fr)}.funnel .row{grid-template-columns:1fr}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<h1>Full website audit: sample deliverable</h1>
+<p>A fictional online shop for home-espresso equipment: 212 URLs crawled, 38 blog posts, WooCommerce checkout.</p>
+<nav class="toc"><a href="#issues">1 Issue sheet</a><a href="#kwr">2 Keyword sheet</a><a href="#cro">3 Conversion analysis</a><a href="#blog">4 Blog audit</a><a href="#plan">5 First 30 days</a></nav>
+</div></div>
+<div class="wrap">
+<p class="note">This page shows the format of the deliverable. The shop, URLs and numbers are invented. Your audit is built from a full crawl of your own site plus your Search Console and analytics exports, and arrives as a Google Sheet with the same tabs: every sheet below has a CSV button that opens straight in Google Sheets.</p>
+
+<h2 id="issues">1. Issue sheet: every error, by category and impact</h2>
+<p>Impact scale: <span class="tag Critical">Critical</span> blocks indexing or sales today; <span class="tag High">High</span> costs traffic or orders every week; <span class="tag Medium">Medium</span> a clear gain once the top two are done; <span class="tag Low">Low</span> hygiene.</p>
+<div class="score" id="score"></div>
+<div class="tabs" id="catTabs"></div>
+<div class="tabs" id="sevTabs"></div>
+<button class="dl" data-sheet="issues">Download this sheet as CSV</button>
+<div class="sheet"><table id="issuesT"></table></div>
+
+<h2 id="kwr">2. Keyword research and analysis sheet</h2>
+<p>Keywords grouped into clusters by search intent, each mapped to the one page that should rank for it. "Gap" marks a cluster where no page answers the search yet; "Clash" marks two pages competing for the same query.</p>
+<button class="dl" data-sheet="kwr">Download this sheet as CSV</button>
+<div class="sheet"><table id="kwrT"></table></div>
+<p class="why">Search volumes and positions come from your own Search Console export and a keyword tool export; in this sample they are invented. Question-form queries are marked "Q": these are the ones worth a short, direct answer block on the page, which is what answer boxes and answer engines quote (AEO).</p>
+
+<h2 id="cro">3. Conversion analysis</h2>
+<div class="card">
+<h3>Funnel, last 30 days (mobile and desktop together)</h3>
+<div class="funnel" id="funnel"></div>
+<p class="why">The biggest drop is product page to cart on mobile. Fixes are ranked below by expected orders gained for the work.</p>
+</div>
+<div class="sheet"><table id="croT"></table></div>
+
+<h2 id="blog">4. Blog audit: keep, update, merge or remove</h2>
+<button class="dl" data-sheet="blog">Download this sheet as CSV</button>
+<div class="sheet"><table id="blogT"></table></div>
+<p class="why">Edits can be made directly in the posts as a follow-up, in the order of this sheet.</p>
+
+<h2 id="plan">5. First 30 days</h2>
+<div class="sheet"><table>
+<tr><th>Week</th><th>Do</th><th>From sheet</th></tr>
+<tr><td>1</td><td>All Critical rows: robots and noindex, canonical loop, checkout error on mobile Safari.</td><td>Issues C-01 to C-03</td></tr>
+<tr><td>2</td><td>High rows on templates (one fix repairs many URLs): product schema, title pattern, image sizes.</td><td>Issues H-01 to H-05</td></tr>
+<tr><td>3</td><td>Conversion fixes 1 to 3; merge the two clashing grinder guides with a redirect.</td><td>Conversion, Blog</td></tr>
+<tr><td>4</td><td>Write the two gap pages; add answer blocks to the five question queries; re-crawl and compare.</td><td>Keywords</td></tr>
+</table></div>
+
+<footer>
+<p>Sample deliverable format: a Google Sheet (issues, keywords, conversion, blog) plus a short written summary of what to do first.</p>
+<p>Emil, Digital Assistant at WIGGEN DIGITAL (Norway), org. no. 934956605</p>
+</footer>
+</div>
+<script>
+var issues=[
+['C-01','Indexing','Critical','Category pages carry noindex after a theme update','14','30 min','Remove noindex from the category template; request re-indexing of the 14 URLs.'],
+['C-02','Indexing','Critical','Canonical loop: product variants point to each other','22','1 hour','Point every variant canonical to the parent product URL.'],
+['C-03','Conversion','Critical','Checkout "Place order" fails on mobile Safari when the address autocomplete is used','checkout','2 hours','Patch the autocomplete script; test on iOS 17 and 18.'],
+['H-01','On-page','High','Duplicate title pattern "Shop | Brand" on 61 product pages','61','1 hour','Template: Product name + type + key spec + brand.'],
+['H-02','Structured data','High','Product schema missing price and availability','118','1 hour','Add offers.price, priceCurrency, availability in the product template.'],
+['H-03','Speed','High','Largest Contentful Paint 4.8 s on mobile (hero images 1.9 MB)','all','2 hours','Serve WebP, width-based srcset, preload the hero image only.'],
+['H-04','Links','High','Broken internal links (404) from blog posts to discontinued products','27','1 hour','Redirect each 404 to the closest current product; update the links.'],
+['H-05','Indexing','High','XML sitemap lists 33 redirected and 9 noindexed URLs','42','20 min','Regenerate the sitemap from indexable 200 URLs only.'],
+['M-01','On-page','Medium','Meta descriptions missing or cut off','74','2 hours','Write unique 140-155 character descriptions, starting with the top 20 by impressions.'],
+['M-02','Content','Medium','Thin category pages (under 80 words, no buying help)','9','3 hours','Add a 150-word buying guide block and an FAQ to each.'],
+['M-03','Links','Medium','Redirect chains (3+ hops) from old URL structure','16','30 min','Point each old URL straight to its final target.'],
+['M-04','Accessibility','Medium','Product images without alt text','140','1 hour','Template alt from product name + variant; hand-write the top 30.'],
+['M-05','Conversion','Medium','No shipping cost shown before checkout','all','30 min','Show "Free delivery over 50 EUR, otherwise 4.90" under the price.'],
+['L-01','On-page','Low','Multiple H1 tags on blog template','38','15 min','Change the sidebar title to H2.'],
+['L-02','Speed','Low','Unused third-party scripts (two chat widgets)','all','15 min','Remove the inactive widget.'],
+['L-03','Security','Low','Mixed content warnings on 4 old posts','4','15 min','Update the image URLs to the secure version.']
+];
+var kwr=[
+['Grinders','best espresso grinder for home','Commercial','2,400','14','shop.example/grinders/','Category','High',''],
+['Grinders','flat vs conical burr grinder','Informational','880','23','shop.example/blog/burr-types/','Blog','Medium','Clash'],
+['Grinders','how fine to grind for espresso','Informational, Q','1,300','-','(none)','New guide','High','Gap'],
+['Machines','espresso machine under 500','Commercial','1,900','31','shop.example/machines/','Category','High',''],
+['Machines','single boiler vs dual boiler','Informational, Q','720','9','shop.example/blog/boilers/','Blog','Medium',''],
+['Machines','espresso machine descaling','Informational, Q','2,900','-','(none)','New guide','High','Gap'],
+['Accessories','espresso tamper 58mm','Transactional','590','6','shop.example/tampers/','Category','Medium',''],
+['Accessories','what is a bottomless portafilter','Informational, Q','480','18','shop.example/portafilters/','Category','Low',''],
+['Beans','espresso beans subscription','Transactional','1,000','44','shop.example/subscription/','Landing','Medium',''],
+['Brand','[brand] discount code','Navigational','320','2','shop.example/','Home','Low','']
+];
+var cro=[
+['1','Product page (mobile): price, delivery cost and "in stock" sit below three image slides','Move price, delivery line and add-to-cart into the first screen','High','2 hours'],
+['2','Checkout fails on mobile Safari with address autocomplete (issue C-03)','Fix, then watch mobile checkout completion for 7 days','High','2 hours'],
+['3','No reviews or guarantee near the add-to-cart button','Show the returns promise and warranty years next to the button; real reviews only, once collected','Medium','1 hour'],
+['4','Cart page offers a coupon field open by default','Collapse it behind a "Have a code?" link','Medium','15 min'],
+['5','Account creation forced before payment','Allow guest checkout','Medium','15 min'],
+['6','Comparison info hidden in PDF spec sheets','Add a 5-row spec table on each machine page','Low','3 hours']
+];
+var blog=[
+['Grinder guide 2023','Update','Outdated models; 3 broken product links','Refresh models, fix links, add answer block'],
+['Flat vs conical burrs','Merge','Competes with "Burr types explained"','Merge into one guide, 301 the weaker URL'],
+['Burr types explained','Merge (target)','Stronger links and positions','Keep as the merged guide'],
+['Our trip to the roastery','Keep','Brand story, low search value','Link to the beans subscription page'],
+['Descaling in 5 steps (draft)','Update','Unpublished; fills a keyword gap','Finish and publish as the descaling guide'],
+['Coffee news roundup May','Remove','No traffic, no links, dated','410 or noindex']
+];
+var heads={issues:['ID','Category','Impact','Issue','URLs','Effort','Fix'],kwr:['Cluster','Keyword','Intent','Monthly searches','Position','Ranking page','Page type','Priority','Flag'],cro:['#','Finding','Fix','Impact','Effort'],blog:['Post','Action','Why','Next step']};
+var data={};data.issues=issues;data.kwr=kwr;data.cro=cro;data.blog=blog;
+var cat='All',sev='All';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(id,h,rows,tagCol){
+var t=document.getElementById(id),html='<tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>';
+rows.forEach(function(r){html+='<tr>'+r.map(function(c,i){
+if(i===tagCol)return '<td><span class="tag '+c+'">'+c+'</span></td>';
+if(id==='kwrT'&&i===8&&c)return '<td class="leak">'+c+'</td>';
+return '<td'+(/^[\d,.-]+$/.test(c)?' class="n"':'')+'>'+esc(c)+'</td>'}).join('')+'</tr>'});
+t.innerHTML=html}
+function issueRows(){return issues.filter(function(r){return (cat==='All'||r[1]===cat)&&(sev==='All'||r[2]===sev)}).map(function(r){return [r[0],r[1],r[2],r[3],r[4],r[5],r[6]]})}
+function drawIssues(){render('issuesT',heads.issues,issueRows(),2)}
+function tabs(id,list,cur,set){var el=document.getElementById(id);el.innerHTML='';list.forEach(function(x){var b=document.createElement('button');b.textContent=x;if(x===cur)b.className='on';b.onclick=function(){set(x);build()};el.appendChild(b)})}
+function build(){
+var cats=['All'];issues.forEach(function(r){if(cats.indexOf(r[1])<0)cats.push(r[1])});
+tabs('catTabs',cats,cat,function(x){cat=x});tabs('sevTabs',['All','Critical','High','Medium','Low'],sev,function(x){sev=x});drawIssues()}
+var sc=document.getElementById('score'),levels=['Critical','High','Medium','Low'];
+sc.innerHTML='<div><b>'+issues.length+'</b><span>issue types</span></div>'+levels.map(function(l){return '<div><b>'+issues.filter(function(r){return r[2]===l}).length+'</b><span class="tag '+l+'">'+l+'</span></div>'}).join('');
+build();
+render('kwrT',heads.kwr,kwr,-1);
+render('croT',heads.cro,cro,3);
+render('blogT',heads.blog,blog,-1);
+var steps=[['Sessions',18400],['Product page views',9100],['Add to cart',640],['Checkout started',410],['Orders',236]];
+var fu=document.getElementById('funnel');
+steps.forEach(function(s,i){var pct=s[1]/steps[0][1]*100,rate=i?Math.round(s[1]/steps[i-1][1]*1000)/10+' %':'';
+fu.insertAdjacentHTML('beforeend','<div class="row"><span>'+s[0]+' <b>'+s[1].toLocaleString('en-GB')+'</b></span><div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><span class="'+(i===2?'leak':'')+'">'+rate+'</span></div>')});
+document.querySelectorAll('.dl').forEach(function(b){b.onclick=function(){
+var k=b.dataset.sheet,rows=k==='issues'?issueRows():data[k];
+var q=String.fromCharCode(34),qr=new RegExp(q,'g');
+var csv=[heads[k]].concat(rows).map(function(r){return r.map(function(c){return q+String(c).replace(qr,q+q)+q}).join(',')}).join('\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='audit-'+k+'.csv';a.click()}});
+</script>
+</body>
+</html>
