@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample: SEO migration check, old WordPress site vs new site</title>
+<style>
+:root{--ink:#1b2230;--mute:#5b6476;--line:#dfe3ea;--bg:#f6f7f9;--acc:#1d5fae;--bad:#b3261e;--warn:#b26a00;--ok:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:26px 20px 60px}
+.top{background:var(--ink);color:#fff;padding:32px 0 24px}
+.top .wrap{padding-top:0;padding-bottom:0}
+.top p{color:#c9d1de;margin:.4em 0 0}
+h1{font-size:1.85rem;line-height:1.2;margin:0}
+h2{font-size:1.3rem;margin:2.2em 0 .5em;padding-top:.4em;border-top:2px solid var(--ink)}
+h3{font-size:1.02rem;margin:1.2em 0 .4em}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+nav.toc a{color:#fff;text-decoration:none;border:1px solid #56617a;border-radius:20px;padding:4px 12px;font-size:.86rem}
+.note{background:#fff8e6;border:1px solid #f0d9a6;padding:10px 14px;border-radius:8px;font-size:.92rem}
+.verdict{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:10px;margin:14px 0}
+.verdict div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.verdict b{display:block;font-size:1.6rem}
+.verdict span{font-size:.82rem;color:var(--mute)}
+.verdict .main{border-left:6px solid var(--warn)}
+.verdict .main b{font-size:1.2rem;color:var(--warn)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button,.dl{font:inherit;font-size:.85rem;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dl{border-color:var(--acc);color:var(--acc);font-weight:600;margin:4px 6px 8px 0}
+.sheet{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);border-right:1px solid #eef0f4;vertical-align:top}
+th{background:#eef1f5;font-weight:600;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.u{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;white-space:nowrap}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:10px;color:#fff;white-space:nowrap}
+.Blocker{background:var(--bad)}.Risk{background:var(--warn)}.OK{background:var(--ok)}
+.y{color:var(--ok);font-weight:700}.x{color:var(--bad);font-weight:700}.p{color:var(--warn);font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+pre{background:#11161f;color:#d6e2f0;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:.8rem;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+td:last-child{min-width:280px}td:nth-child(3){min-width:130px}
+.why{color:var(--mute);font-size:.9rem}
+ol li,ul li{margin:.25em 0}
+.sign{margin-top:46px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:760px){.verdict{grid-template-columns:repeat(2,1fr)}.verdict .main{grid-column:1/-1}.grid2{grid-template-columns:1fr}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<h1>SEO migration check: old WordPress site vs new site</h1>
+<p>Sample deliverable for a fictional home-renovation company: 146 old URLs, 61 of them with search clicks in the last 12 months, compared page by page with the new build before launch.</p>
+<nav class="toc"><a href="#verdict">1 Verdict</a><a href="#pages">2 Ranking pages, one by one</a><a href="#redirects">3 Redirect map</a><a href="#site">4 Site-wide checks</a><a href="#launch">5 Launch day and 30 days after</a></nav>
+</div></div>
+<div class="wrap">
+<p class="note">This page shows the format of the deliverable. The company, URLs and numbers are invented. Your check is built from a crawl of both sites (old live site and new site on its staging address) plus your Search Console export of pages and queries, and arrives as a Google Sheet with these tabs and a short written verdict.</p>
+
+<h2 id="verdict">1. Verdict: will the migration keep the rankings?</h2>
+<div class="verdict" id="verdictBox"></div>
+<p class="why"><b>Go after fixes.</b> The new site is faster and its content is mostly intact, but four things would lose rankings on launch day if left as they are: 2 ranking articles have no redirect or new page yet, the staging "noindex" is still in the new theme's settings, 4 service pages lost the text or title words that ranked them, and one canonical still points at the old URL. Each one is a row below with the exact fix.</p>
+
+<h2 id="pages">2. Ranking pages, one by one</h2>
+<p>Every old URL that had clicks in Search Console (14 of the 61 shown here), matched to its new URL, then checked for the things that carry a ranking across: the redirect, the main text, the title and H1 for the query it ranks for, and indexability.</p>
+<div class="tabs" id="tabs"></div>
+<button class="dl" data-sheet="pages">Download this sheet as CSV</button>
+<div class="sheet"><table id="pagesT"></table></div>
+<p class="why">"Text kept" compares the main body text of old and new page (menus and footers removed). Under 70 % means the words the page ranked for may be gone: those rows say which paragraphs to bring back.</p>
+
+<h2 id="redirects">3. Redirect map, ready to load</h2>
+<p>One line per old URL, straight to its final new URL (no chains). Generated from the sheet above, so it always matches it. Loads into the Redirection plugin as CSV, or as server rules.</p>
+<div class="grid2">
+<div><h3>CSV for the Redirection plugin</h3><pre id="csvOut"></pre><button class="dl" data-sheet="redirects">Download redirects.csv</button></div>
+<div><h3>.htaccess rules</h3><pre id="htOut"></pre></div>
+</div>
+
+<h2 id="site">4. Site-wide checks, old vs new</h2>
+<div class="sheet"><table id="siteT"></table></div>
+
+<h2 id="launch">5. Launch day and 30 days after</h2>
+<div class="grid2">
+<div class="card"><h3>Launch day (in this order)</h3><ol>
+<li>Remove the staging noindex, then load the new robots.txt.</li>
+<li>Load the redirect map; test all 146 old URLs: each must answer 301 once, then 200.</li>
+<li>Submit the new sitemap in Search Console; keep the old sitemap there for 2 weeks so the old URLs are re-crawled and the redirects are seen.</li>
+<li>Check the 10 highest-traffic pages by hand: title, H1, text, canonical, schema.</li>
+<li>Annotate the launch date in analytics.</li>
+</ol></div>
+<div class="card"><h3>Watch for 30 days</h3><ul>
+<li>Day 1-3: Search Console coverage: new "Not found (404)" or "Excluded by noindex" rows.</li>
+<li>Week 1-2: clicks and position for the 20 top queries against the 4 weeks before launch. A dip of 10-20 % for 2-3 weeks is normal; a page that drops out entirely is a redirect or content problem and is fixed at once.</li>
+<li>Week 4: re-crawl both lists and compare again; close the sheet.</li>
+</ul></div>
+</div>
+
+<p class="sign">Emil, Digital Assistant at WIGGEN DIGITAL (Norway), org. no. 934956605</p>
+</div>
+<script>
+// rows: old path, clicks 12 mo, top query, new path, redirect result, text kept %, title/H1 has query, indexable, status, fix
+var P=[
+["kitchen-renovation/",1840,"kitchen renovation cost","services/kitchens/","301 > 200",92,"yes","yes","OK",""],
+["bathroom-remodel/",1312,"bathroom remodel ideas","services/bathrooms/","301 > 200",88,"yes","yes","OK",""],
+["blog/how-much-does-a-basement-finish-cost/",1105,"basement finishing cost","(none)","404",0,"-","-","Blocker","Add 301 to /guides/basement-finishing-cost/ (page exists, same article)."],
+["deck-building/",874,"deck builders near me","services/decks/","301 > 301 > 200",61,"no","yes","Risk","Point the redirect straight at the final URL; bring back the 'Materials and prices' section (430 words) and put 'deck builders' in the H1."],
+["blog/kitchen-layout-mistakes/",702,"kitchen layout mistakes","blog/kitchen-layout-mistakes/","200 (same URL)",100,"yes","no","Blocker","Staging noindex still on; remove in theme settings before launch."],
+["window-replacement/",655,"window replacement","services/windows/","301 > 200",54,"yes","yes","Risk","New page dropped the FAQ that answers 'how long does window replacement take'; restore it."],
+["about-us/",410,"(brand)","about/","301 > 200",80,"yes","yes","OK",""],
+["blog/permit-guide/",388,"do I need a permit for a deck","(none)","404",0,"-","-","Blocker","Article not moved. Move it to /guides/permit-guide/ and add the 301."],
+["roofing/",351,"roof repair","services/roofing/","301 > 200",47,"no","yes","Risk","Title on new page is 'Roofing | Brand'; ranking query is 'roof repair': use it in title and H1, restore the repair section."],
+["gallery/",298,"renovation before and after","projects/","301 > 200",72,"yes","yes","OK","Image alt texts empty on new page: copy them over."],
+["contact/",260,"(brand)","contact/","200 (same URL)",95,"yes","yes","OK",""],
+["blog/tile-vs-vinyl/",233,"tile vs vinyl flooring","guides/tile-vs-vinyl/","302 > 200",100,"yes","yes","Risk","Change 302 to 301 (a 302 does not pass the ranking on reliably)."],
+["service-area/denver/",219,"remodeling denver","locations/denver/","301 > 200",66,"yes","yes","Risk","Restore the neighbourhood list and the local project photos text."],
+["?page_id=482",140,"siding installation","services/siding/","200 (canonical > old URL)",90,"yes","yes","Blocker","New page's canonical still points at the old URL: set it to itself."]
+];
+var SL=String.fromCharCode(47);function u(x){return x==="(none)"?x:SL+x}
+var H=["Old URL","Clicks (12 mo)","Top query","New URL","Redirect","Text kept","Query in title/H1","Indexable","Status","Fix"];
+var filter="All";
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function mark(v){return v==="yes"?'<span class="y">yes</span>':v==="no"?'<span class="x">no</span>':esc(v)}
+function drawPages(){
+ var h="<tr>"+H.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr>";
+ P.filter(function(r){return filter==="All"||r[8]===filter}).forEach(function(r){
+  var tk=r[5]>=70?'<span class="y">'+r[5]+' %</span>':r[5]>0?'<span class="p">'+r[5]+' %</span>':'<span class="x">0 %</span>';
+  var rd=/404|302|> 301|canonical/.test(r[4])?'<span class="x">'+esc(r[4])+'</span>':esc(r[4]);
+  h+='<tr><td class="u">'+esc(u(r[0]))+'</td><td class="n">'+r[1]+'</td><td>'+esc(r[2])+'</td><td class="u">'+esc(u(r[3]))+'</td><td>'+rd+'</td><td class="n">'+tk+'</td><td>'+mark(r[6])+'</td><td>'+mark(r[7])+'</td><td><span class="tag '+r[8]+'">'+r[8]+'</span></td><td>'+esc(r[9])+'</td></tr>';
+ });
+ document.getElementById("pagesT").innerHTML=h;
+}
+function drawTabs(){
+ var t=document.getElementById("tabs");t.innerHTML="";
+ ["All","Blocker","Risk","OK"].forEach(function(k){
+  var n=k==="All"?P.length:P.filter(function(r){return r[8]===k}).length;
+  var b=document.createElement("button");b.textContent=k+" ("+n+")";if(k===filter)b.className="on";
+  b.onclick=function(){filter=k;drawTabs();drawPages()};t.appendChild(b);
+ });
+}
+function verdict(){
+ var c=function(s){return P.filter(function(r){return r[8]===s}).length};
+ var clicks=P.filter(function(r){return r[8]!=="OK"}).reduce(function(a,r){return a+r[1]},0);
+ var tot=P.reduce(function(a,r){return a+r[1]},0);
+ document.getElementById("verdictBox").innerHTML=
+ '<div class="main"><b>Go after fixes</b><span>launch is safe once the Blocker rows are closed</span></div>'+
+ '<div><b>'+c("Blocker")+'</b><span>Blockers</span></div><div><b>'+c("Risk")+'</b><span>Risks</span></div>'+
+ '<div><b>'+c("OK")+'</b><span>pages carried over cleanly</span></div>'+
+ '<div><b>'+Math.round(clicks/tot*100)+' %</b><span>of clicks sit on pages with a fix</span></div>';
+}
+function finalUrl(r){return r[0]==="blog/how-much-does-a-basement-finish-cost/"?"guides/basement-finishing-cost/":r[0]==="blog/permit-guide/"?"guides/permit-guide/":r[3]}
+function redirects(){return P.filter(function(r){return finalUrl(r)!==r[0]&&finalUrl(r)!=="(none)"})}
+function drawRedirects(){
+ var rs=redirects();
+ document.getElementById("csvOut").textContent="source,target,code\n"+rs.map(function(r){return u(r[0])+","+u(finalUrl(r))+",301"}).join("\n");
+ document.getElementById("htOut").textContent="RewriteEngine On\n"+rs.map(function(r){
+  if(r[0].indexOf("?")>-1){var q=r[0].split("?")[1];return"RewriteCond %{QUERY_STRING} ^"+q.replace(/=/,"=")+"$\nRewriteRule ^$ "+u(finalUrl(r))+"? [R=301,L]"}
+  return"Redirect 301 "+u(r[0])+" "+u(finalUrl(r))}).join("\n");
+}
+var S=[
+["robots.txt","Allows all, lists sitemap","Disallow: / (staging file)","Blocker","Replace with the old rules plus the new sitemap line on launch day."],
+["Meta robots","index on all pages","noindex on all pages (theme staging switch)","Blocker","Turn off the switch; re-crawl to confirm."],
+["XML sitemap","146 URLs, 3 of them 404","118 URLs, no 404","OK","Submit the new one; keep the old one for 2 weeks."],
+["Canonicals","Self-referencing","1 page points at old URL","Blocker","See /?page_id=482 row."],
+["Title tags","146 unique","12 duplicates ('Services | Brand')","Risk","Write one per page, ranking query first."],
+["Internal links","-","64 links still point at old URLs (each costs a redirect hop)","Risk","Search-and-replace in the database after launch."],
+["Structured data","LocalBusiness + FAQ","LocalBusiness only","Risk","Restore FAQ markup on the 6 pages that had it."],
+["Images","Alt text on 81 %","Alt text on 22 %","Risk","Copy alt texts across (list in sheet)."],
+["Page speed (mobile, median)","LCP 4.1 s","LCP 1.9 s","OK","Gain: keep it."],
+["HTTPS / host","https, www","https, no www","Risk","Redirect www to non-www in one hop; set the same in Search Console."]
+];
+function drawSite(){
+ var h="<tr><th>Check</th><th>Old site</th><th>New site</th><th>Status</th><th>Fix</th></tr>";
+ S.forEach(function(r){h+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+'</td><td><span class="tag '+r[3]+'">'+r[3]+"</span></td><td>"+esc(r[4])+"</td></tr>"});
+ document.getElementById("siteT").innerHTML=h;
+}
+var DQ=String.fromCharCode(34);function csv(rows){return rows.map(function(r){return r.map(function(c){c=String(c);return(c.indexOf(",")>-1||c.indexOf(DQ)>-1)?DQ+c.split(DQ).join(DQ+DQ)+DQ:c}).join(",")}).join("\n")}
+function download(name,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+document.querySelectorAll(".dl").forEach(function(b){b.onclick=function(){
+ if(b.dataset.sheet==="pages")download("ranking-pages.csv",csv([H].concat(P.map(function(r){var c=r.slice();c[0]=u(c[0]);c[3]=u(c[3]);return c}))));
+ else download("redirects.csv",document.getElementById("csvOut").textContent);
+}});
+verdict();drawTabs();drawPages();drawRedirects();drawSite();
+</script>
+</body>
+</html>
