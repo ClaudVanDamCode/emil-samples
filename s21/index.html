@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample: brand naming + first-visit UX pack</title>
+<style>
+:root{--ink:#1d2433;--mut:#5b6478;--bg:#f6f7fb;--card:#fff;--line:#e3e6ef;--acc:#5b5bd6;--ok:#16794c;--okb:#e3f6ec;--warn:#9a6200;--warnb:#fff3d6;--bad:#b42318;--badb:#fde8e6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{background:linear-gradient(120deg,#4f46e5,#7c3aed);color:#fff;padding:48px 0 40px}
+.top h1{margin:0 0 8px;font-size:clamp(26px,4vw,40px);line-height:1.15}.top p{margin:0;max-width:720px;opacity:.92}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:13px;margin-bottom:14px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}nav.toc a{color:#fff;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:8px;text-decoration:none;font-size:14px}
+section{padding:38px 0;border-bottom:1px solid var(--line)}h2{font-size:24px;margin:0 0 6px}.lede{color:var(--mut);margin:0 0 20px;max-width:760px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0;font-size:22px;letter-spacing:.2px}.say{color:var(--mut);font-size:14px;margin:2px 0 10px}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;margin:0 6px 6px 0}
+.ok{background:var(--okb);color:var(--ok)}.warn{background:var(--warnb);color:var(--warn)}.bad{background:var(--badb);color:var(--bad)}
+.card .tl{font-style:italic;margin:10px 0;color:#3b3f9e}.card dl{margin:8px 0 0;font-size:14px}.card dt{font-weight:600;margin-top:6px}.card dd{margin:0;color:var(--mut)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--acc)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.filters button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;font-size:14px}.filters button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eef0f8;cursor:pointer;user-select:none;white-space:nowrap}
+.scroll{overflow-x:auto}
+.ba{display:grid;gap:16px;grid-template-columns:1fr 1fr}@media(max-width:760px){.ba{grid-template-columns:1fr}}
+.hero{border-radius:14px;padding:22px;border:1px solid var(--line);background:#fff}.hero small{display:block;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+.hero.before small{color:var(--bad)}.hero.after small{color:var(--ok)}.hero h4{font-size:22px;margin:0 0 6px}.hero p{margin:0 0 12px;color:var(--mut)}
+.hero .btn{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px;margin-right:6px}.hero .btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.q{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}.q b{min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px}
+ol.wire{list-style:none;padding:0;margin:0;counter-reset:w}ol.wire li{counter-increment:w;background:#fff;border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+ol.wire li:before{content:"Block " counter(w) " · ";font-weight:700;color:var(--acc)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.timer{display:flex;align-items:center;gap:14px;margin:14px 0}.timer button{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}.timer span{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<span class="tag">Sample deliverable · fictional brief</span>
+<h1>Brand naming + first-visit UX pack</h1>
+<p>Worked example for a fictional product: <b>a live online room where language tutors run conversation classes</b> (shared notes board, voice, quick vocabulary quizzes). Every .com status and conflict note below was really checked on 4 Dec 2026, so you can see the method, not just the format.</p>
+<nav class="toc"><a href="#understand">1 · Product read</a><a href="#names">2 · Name board</a><a href="#matrix">3 · Scoring</a><a href="#five">4 · 5-second test</a><a href="#landing">5 · Landing structure</a><a href="#cta">6 · Words &amp; buttons</a><a href="#onboard">7 · First 3 minutes</a><a href="#deliver">8 · What you get</a></nav>
+</div></div>
+
+<section id="understand"><div class="wrap">
+<h2>1 · Product read</h2>
+<p class="lede">Before naming anything: what is it, for whom, against what. One page, agreed with you before names start.</p>
+<div class="grid">
+<div class="card"><h3>Core value</h3><dl><dt>One sentence</dt><dd>Run a full live language class from one link: talk, write and quiz in the same room.</dd><dt>Proof points</dt><dd>No install · works on a phone · quiz results in seconds</dd></dl></div>
+<div class="card"><h3>Who it is for</h3><dl><dt>Primary</dt><dd>Independent tutors teaching 1-to-1 or small groups</dd><dt>Secondary</dt><dd>Small language schools moving classes online</dd><dt>Not the buyer</dt><dd>The student: joins by link, never chooses the tool</dd></dl></div>
+<div class="card"><h3>Category patterns</h3><dl><dt>Video-call tools</dt><dd>Names about meeting/talking; generic, crowded</dd><dt>Whiteboard tools</dt><dd>Names about drawing/boards; many on .app or .io only</dd><dt>Gap to own</dt><dd>Warm, place-like names ("a room you teach in"), not tool names</dd></dl></div>
+</div>
+</div></section>
+
+<section id="names"><div class="wrap">
+<h2>2 · Name board</h2>
+<p class="lede">Each name with its idea, how it sounds, a tagline, the .com status from the registry lookup (RDAP, 4 Dec 2026) and an exact-match search for existing brands. Names that fail a check stay on the board with the reason, so you see why they were dropped.</p>
+<div class="filters" id="flt"><button class="on" data-f="all">All names</button><button data-f="ok">Shortlist</button><button data-f="warn">Caution</button><button data-f="bad">Dropped</button></div>
+<div class="grid" id="board"></div>
+<p class="note">.com "no registration found" = the registry had no record that day; price is then the standard registration fee, not a premium resale. Final step before you buy: a trademark search in your launch markets (USPTO, EUIPO, WIPO) and the app stores.</p>
+</div></section>
+
+<section id="matrix"><div class="wrap">
+<h2>3 · Scoring matrix</h2>
+<p class="lede">Scored 1-5 on the criteria in the brief. A failed conflict check drops a name whatever its total. Click a column to sort.</p>
+<div class="scroll"><table id="mx"><thead><tr><th data-k="n">Name</th><th data-k="say">Say it</th><th data-k="spell">Spell it</th><th data-k="mem">Remember</th><th data-k="grow">Room to grow</th><th data-k="dom">.com + conflicts</th><th data-k="tot">Total /25</th><th data-k="v">Verdict</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="five"><div class="wrap">
+<h2>4 · The 5-second test</h2>
+<p class="lede">A first-time visitor must answer five questions before they scroll. Try it: press start, read the "before" hero, stop when you can say what the product is.</p>
+<div class="timer"><button id="tb">Start 5-second test</button><span id="tt">5.0</span></div>
+<div class="ba">
+<div class="hero before"><small>Before</small><h4>The future of interactive learning</h4><p>A powerful, collaborative platform with real-time tools, seamless integrations and endless possibilities.</p><span class="btn">Get started</span><span class="btn ghost">Learn more</span></div>
+<div class="hero after"><small>After</small><h4>Teach your language class live, from one link</h4><p>Talk, write and run quick vocabulary quizzes with your students in one room. Nothing to install, works on any phone.</p><span class="btn">Open my first class free</span><span class="btn ghost">See a 60-second class</span></div>
+</div>
+<div class="card" style="margin-top:16px">
+<div class="q"><b>1</b><div><strong>What is it?</strong> Before: unclear ("platform"). After: a live class room, said in the headline.</div></div>
+<div class="q"><b>2</b><div><strong>Who is it for?</strong> Before: everybody. After: language tutors, named in the headline.</div></div>
+<div class="q"><b>3</b><div><strong>What problem does it solve?</strong> After: one link instead of a call app + a board + a quiz tool.</div></div>
+<div class="q"><b>4</b><div><strong>Why this one?</strong> After: "nothing to install, works on any phone" is the difference, said once.</div></div>
+<div class="q"><b>5</b><div><strong>How do I start?</strong> Before: "Get started" says nothing. After: the button says what happens.</div></div>
+</div>
+</div></section>
+
+<section id="landing"><div class="wrap">
+<h2>5 · Landing page structure</h2>
+<p class="lede">Order of blocks, each with one job. Copy for every block is part of the real delivery.</p>
+<ol class="wire">
+<li><strong>Hero</strong>: who + what in the headline, the difference in the sub-line, one main button, one "see it" button. A real screenshot of a class in progress, not an abstract graphic.</li>
+<li><strong>How a class runs</strong>: 3 steps with small screenshots: share link → teach and talk → quiz and see results.</li>
+<li><strong>Features as outcomes</strong>: max 6 cards; title says the result ("See who understood"), body says the feature.</li>
+<li><strong>For whom</strong>: two tabs, "Independent tutors" and "Schools", each with its own short case and button.</li>
+<li><strong>Proof</strong>: beta numbers you really have, or "Free while in beta" said plainly. No invented testimonials.</li>
+<li><strong>Questions</strong>: install? devices? price after beta? recordings? data?</li>
+<li><strong>Final call to action</strong>: same label as the hero button.</li>
+</ol>
+</div></section>
+
+<section id="cta"><div class="wrap">
+<h2>6 · Words &amp; buttons</h2>
+<p class="lede">One action, one label, everywhere. Mixed labels for the same sign-in make visitors think they are different things.</p>
+<div class="scroll"><table><thead><tr><th>Where</th><th>Before</th><th>After</th><th>Why</th></tr></thead><tbody>
+<tr><td>Top bar</td><td>Sign up</td><td>Sign in · <b>Open a free class</b></td><td>Returning users and new users get different words</td></tr>
+<tr><td>Hero</td><td>Get started</td><td><b>Open a free class</b></td><td>Same label as top bar and footer</td></tr>
+<tr><td>Footer</td><td>Join now</td><td><b>Open a free class</b></td><td>One action, one name</td></tr>
+<tr><td>Menu</td><td>Workspace</td><td>My classes</td><td>Tutors think in classes, not dashboards</td></tr>
+<tr><td>Second audience</td><td>Browse</td><td>Find a tutor</td><td>Kept out of the hero so tutors are not split from students</td></tr>
+<tr><td>Browser tab</td><td>Untitled · App</td><td>Name · Live language classes from one link</td><td>The tab title is what shows in search and shares</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="onboard"><div class="wrap">
+<h2>7 · First 3 minutes</h2>
+<p class="lede">From sign-in to a tutor seeing the product work, with the fewest decisions.</p>
+<div class="grid">
+<div class="card"><h3>0:00</h3><dl><dt>Sign in</dt><dd>One button. Ask only the tutor's name and language taught.</dd></dl></div>
+<div class="card"><h3>0:30</h3><dl><dt>A demo class is already open</dt><dd>Sample board with a short exercise, so the room is never empty.</dd></dl></div>
+<div class="card"><h3>1:30</h3><dl><dt>"Join as a student" on your phone</dt><dd>QR code: the tutor sees both sides at once. This is the moment it clicks.</dd></dl></div>
+<div class="card"><h3>3:00</h3><dl><dt>Copy your class link</dt><dd>One clear next step, plus a checklist of 3 things to try later.</dd></dl></div>
+</div>
+</div></section>
+
+<section id="deliver"><div class="wrap">
+<h2>8 · What you get in the real job</h2>
+<div class="grid">
+<div class="card"><h3>Day 1-2 · Names</h3><dl><dd>15-20 names in 3 styles, each with idea, tagline, .com status from the registry, exact-match conflict search. Shortlist of 5 with scores. A second round on the direction you pick.</dd></dl></div>
+<div class="card"><h3>Day 3-4 · UX review</h3><dl><dd>Your platform walked as a first-time tutor and student, on desktop and phone: annotated screenshots, ranked fixes, rewritten hero, menu terms and button labels.</dd></dl></div>
+<div class="card"><h3>Day 5 · Landing copy</h3><dl><dd>Block-by-block structure and ready-to-paste copy for the new landing page, in the chosen name.</dd></dl></div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><p>Emil, Digital Assistant at WIGGEN DIGITAL (Norway), org. no. 934956605</p></div></footer>
+<script>
+var N=[
+["Parlanest","PAR-la-nest","Italian/Spanish 'parla' (speak) + nest: a safe, warm place to practise speaking.","Where conversation classes feel at home.","ok","No registration found","No exact-match brand found",[5,4,4,4,5]],
+["Parlakite","PAR-la-kite","'Speak' + kite: lessons that lift off; playful, works for kids and adults.","Lift your class off the ground.","ok","No registration found","No exact-match brand found",[5,4,5,4,5]],
+["Verbanook","VER-ba-nook","Latin 'verba' (words) + nook: a small, personal corner for words.","Your class's corner of the internet.","ok","No registration found","No exact-match brand; only unrelated near-spellings",[4,4,4,3,5]],
+["Fluenharbor","FLOO-en-har-bor","'Fluent' + harbor: where learners arrive at fluency.","Every learner reaches fluency here.","warn","No registration found","Clean, but 11 letters and 'harbor/harbour' spelling splits US/UK users",[4,2,3,4,4]],
+["Verbakite","VER-ba-kite","'Words' + kite.","Words that fly.","warn","No registration found","Too close to an existing text-editing tool with a near-identical name",[4,3,4,4,2]],
+["Dialoft","DYE-a-loft","'Dialogue' + loft.","Talk it out, up in the loft.","bad","No registration found","Dropped: an existing software agency already trades under this exact name",[5,5,4,4,1]]
+];
+var lab={};lab.ok="Shortlist";lab.warn="Caution";lab.bad="Dropped";
+var b=document.getElementById("board");
+N.forEach(function(x){var s=x[7].reduce(function(a,c){return a+c},0);var d=document.createElement("div");d.className="card";d.setAttribute("data-s",x[4]);
+d.innerHTML="<span class='pill "+x[4]+"'>"+lab[x[4]]+"</span><h3>"+x[0]+"</h3><div class='say'>say: "+x[1]+"</div><div>"+x[2]+"</div><div class='tl'>\u201c"+x[3]+"\u201d</div><dl><dt>.com</dt><dd>"+x[0].toLowerCase()+".com · "+x[5]+"</dd><dt>Conflict check</dt><dd>"+x[6]+"</dd></dl><div class='bar'><i style='width:"+(s*4)+"%'></i></div><div class='note'>Score "+s+" of 25</div>";b.appendChild(d)});
+document.querySelectorAll("#flt button").forEach(function(btn){btn.onclick=function(){document.querySelectorAll("#flt button").forEach(function(o){o.classList.remove("on")});btn.classList.add("on");var f=btn.getAttribute("data-f");b.querySelectorAll(".card").forEach(function(c){c.style.display=(f==="all"||c.getAttribute("data-s")===f)?"":"none"})}});
+var rows=N.map(function(x){var r={};r.n=x[0];r.say=x[7][0];r.spell=x[7][1];r.mem=x[7][2];r.grow=x[7][3];r.dom=x[7][4];r.tot=x[7].reduce(function(a,c){return a+c},0);r.v=lab[x[4]];r.o=(x[4]==="ok"?0:(x[4]==="warn"?1:2));return r});
+var tb=document.querySelector("#mx tbody"),dir=-1;
+function draw(){tb.innerHTML=rows.map(function(r){return "<tr><td><b>"+r.n+"</b></td><td>"+r.say+"</td><td>"+r.spell+"</td><td>"+r.mem+"</td><td>"+r.grow+"</td><td>"+r.dom+"</td><td><b>"+r.tot+"</b></td><td>"+r.v+"</td></tr>"}).join("")}
+document.querySelectorAll("#mx th").forEach(function(th){th.onclick=function(){var k=th.getAttribute("data-k");dir=-dir;rows.sort(function(a,c){return (a[k]>c[k]?1:a[k]<c[k]?-1:0)*dir});draw()}});
+rows.sort(function(a,c){return (a.o-c.o)||(c.tot-a.tot)});draw();
+var tt=document.getElementById("tt"),run=null;
+document.getElementById("tb").onclick=function(){if(run){clearInterval(run);run=null;this.textContent="Start 5-second test";return}var t0=Date.now(),me=this;me.textContent="Stop";run=setInterval(function(){var l=Math.max(0,5-(Date.now()-t0)/1000);tt.textContent=l.toFixed(1);if(l<=0){clearInterval(run);run=null;me.textContent="Start again";tt.textContent="Time! Could you say what it is?"}},100)};
+</script>
+</body>
+</html>
