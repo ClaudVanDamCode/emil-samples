@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample: Shopify SEO sprint for a herbal wellness store (audit, keywords, 5-page rewrite)</title>
+<style>
+:root{--ink:#1f2a1f;--mute:#5d665b;--line:#dfe4dc;--bg:#f6f7f3;--acc:#2f6b3a;--hi:#b23a2a;--mid:#b26a00;--lo:#3c6e2f}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 60px}
+.top{background:var(--ink);color:#fff;padding:32px 0 24px}
+.top .wrap{padding-top:0;padding-bottom:0}
+.top p{color:#cfd8cc;margin:.4em 0 0}
+h1{font-size:1.8rem;line-height:1.2;margin:0}
+h2{font-size:1.3rem;margin:2.2em 0 .5em;padding-top:.4em;border-top:2px solid var(--ink)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+nav.toc a{color:#fff;text-decoration:none;border:1px solid #5d6b5a;border-radius:20px;padding:4px 12px;font-size:.86rem}
+.note{background:#fff8e6;border:1px solid #f0d9a6;padding:10px 14px;border-radius:8px;font-size:.92rem}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.score div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.score b{display:block;font-size:1.6rem}
+.score span{font-size:.82rem;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button,.dl,.cp{font:inherit;font-size:.85rem;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dl{border-color:var(--acc);color:var(--acc);font-weight:600}
+.sheet{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef2ea;font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:10px;color:#fff;white-space:nowrap}
+.High{background:var(--hi)}.Medium{background:var(--mid)}.Low{background:var(--lo)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba>div{border:1px solid var(--line);border-radius:8px;padding:10px}
+.ba .old{background:#fbefed}.ba .new{background:#eef6ea}
+.ba small{display:block;color:var(--mute);font-size:.78rem;margin-bottom:4px}
+.len{font-size:.78rem;font-weight:600}.ok{color:var(--lo)}.bad{color:var(--hi)}
+.serp{font-family:Arial,sans-serif;max-width:600px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}
+.serp .u{font-size:.8rem;color:#3c4043}.serp .t{color:#1a0dab;font-size:1.1rem;margin:3px 0}.serp .d{font-size:.86rem;color:#4d5156}
+ul.plan li{margin:.35em 0}
+.sign{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:.86rem}
+@media(max-width:720px){.score{grid-template-columns:1fr 1fr}.ba{grid-template-columns:1fr}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<h1>Shopify SEO sprint: audit, keyword map and a 5-page rewrite</h1>
+<p>Sample built for a fictional herbal wellness store ("Herbal Roots demo"). Every product, page and number below is invented to show the format you receive.</p>
+<nav class="toc"><a href="#sum">Summary</a><a href="#audit">Audit sheet</a><a href="#kw">Keyword map</a><a href="#pages">5-page rewrite</a><a href="#tech">Technical</a><a href="#speed">Speed</a><a href="#next">Next steps</a></nav>
+</div></div>
+<div class="wrap">
+
+<h2 id="sum">1. Summary</h2>
+<div class="score">
+<div><b id="cHigh">0</b><span>High impact issues</span></div>
+<div><b id="cMed">0</b><span>Medium impact issues</span></div>
+<div><b>42</b><span>Keywords mapped to pages</span></div>
+<div><b>5</b><span>Pages rewritten, ready to paste</span></div>
+</div>
+<p class="note">How it works: I crawl the public store, list every issue with its impact and the exact fix, map keywords to the page that should rank for them, then write the new title, meta description, headings and image alt text for 5 pages. You (or your developer) paste them into Shopify admin, or I apply them if you add me as a staff member. The before/after report shows each change side by side.</p>
+
+<h2 id="audit">2. Audit sheet (filter by impact, export CSV)</h2>
+<div class="tabs" id="tabs"></div>
+<div class="sheet"><table><thead><tr><th>Impact</th><th>Area</th><th>Finding</th><th>Fix</th><th>Pages</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><button class="dl" id="csv">Download issue sheet (CSV)</button></p>
+
+<h2 id="kw">3. Keyword map (one main query per page, no two pages fighting)</h2>
+<div class="sheet"><table><thead><tr><th>Cluster</th><th>Main query</th><th>Supporting queries</th><th>Intent</th><th>Target page</th></tr></thead><tbody id="kwrows"></tbody></table></div>
+<p style="font-size:.85rem;color:var(--mute)">Volumes come from the keyword tool and Search Console data during the real job; the sample shows the structure only.</p>
+
+<h2 id="pages">4. Five pages: before and after (copy buttons, length check)</h2>
+<div id="rewrite"></div>
+
+<h2 id="tech">5. Technical checks</h2>
+<div class="sheet"><table><thead><tr><th>Check</th><th>What I look at</th><th>Sample result</th></tr></thead><tbody>
+<tr><td>robots.txt</td><td>Shopify default rules kept; no product or collection paths blocked</td><td><span class="tag Low">OK</span></td></tr>
+<tr><td>XML sitemap</td><td>sitemap.xml index lists products, collections, pages, blogs; submitted in Search Console</td><td><span class="tag Medium">Check</span> submitted, 6 URLs "Discovered, not indexed"</td></tr>
+<tr><td>Search Console coverage</td><td>Not indexed reasons, duplicate without canonical, soft 404, crawled not indexed</td><td><span class="tag Medium">Check</span> variant URLs with ?variant= reported as duplicates (expected, canonical set)</td></tr>
+<tr><td>Broken internal links</td><td>Every link on every crawled page, status code</td><td><span class="tag High">Fix</span> theme menu links to a removed app page (404) on every page</td></tr>
+<tr><td>Canonical tags</td><td>Products reached through collection paths point to the main product URL</td><td><span class="tag Low">OK</span></td></tr>
+<tr><td>Structured data</td><td>Product schema with price, availability, brand; Organization on home page</td><td><span class="tag Medium">Check</span> no brand field</td></tr>
+<tr><td>Headings</td><td>Exactly one H1 per page; H2/H3 follow the content</td><td><span class="tag High">Fix</span> home page has two H1s</td></tr>
+</tbody></table></div>
+
+<h2 id="speed">6. Speed recommendations</h2>
+<div class="card"><ul class="plan">
+<li><b>Hero and banner images:</b> serve through Shopify's image_url filter with width set, so a phone gets a 750 px image, not a 3000 px one.</li>
+<li><b>Apps:</b> list each app that loads a script on every page; remove the ones no longer used (old wishlist, review or popup apps often stay behind).</li>
+<li><b>Below-the-fold images:</b> loading="lazy"; the first visible image keeps eager loading.</li>
+<li><b>Fonts:</b> one family, two weights, preloaded.</li>
+<li><b>Measure:</b> PageSpeed Insights mobile score and Core Web Vitals before and after, written into the report.</li>
+</ul></div>
+
+<h2 id="next">7. Before-and-after report and next steps</h2>
+<div class="card"><ul class="plan">
+<li>Day 1: crawl, audit sheet, Search Console review.</li>
+<li>Day 2: keyword research and keyword map.</li>
+<li>Day 3: titles, descriptions, headings, alt text and internal links for 5 pages.</li>
+<li>Day 4: changes applied, before/after report delivered as PDF plus the sheets as CSV.</li>
+<li>After 4 weeks: compare impressions and clicks per page in Search Console.</li>
+</ul></div>
+
+<p class="sign">Emil, Digital Assistant at WIGGEN DIGITAL (Norway), org. no. 934956605</p>
+</div>
+<script>
+var ISS=[
+["High","Headings","Home page has two H1 tags (hero slogan and a section title)","Keep one H1 with the main query; make the section title an H2","Home"],
+["High","Meta","Home page title is only the brand name, no description","Write title with main query + brand; 140 to 155 character description","Home"],
+["High","Links","Menu links to a removed app page that returns 404","Remove the menu item or point it to an existing page","All pages"],
+["High","Images","14 of 31 images on the home page have empty alt text","Describe each product image: product name + form + use","Home, collections"],
+["Medium","Meta","Collection pages have no meta description; Shopify falls back to the first text","Write one per collection with the collection query","Collections"],
+["Medium","Content","Collection pages have no intro text above the products","Add 80 to 120 words with the main query and links to 2 guides","Collections"],
+["Medium","Links","Blog posts do not link to the products they discuss","Add 2 to 3 contextual product links per post","Blog"],
+["Medium","Schema","Product schema has no brand field","Add brand in the theme's product JSON-LD","Products"],
+["Low","Meta","Several product titles end with pack size only","Move pack size after the product name and benefit","Products"],
+["Low","Speed","Hero image delivered at full width on phones","Use image_url with width and srcset","Home"]
+];
+var KW=[
+["Digestion","herbal digestion tablets","natural digestion support, herbal remedy for bloating","Buy","Digestive Care collection"],
+["Women's wellness","herbal supplement for women","hormone balance herbs, women wellness juice","Buy","Women's Wellness collection"],
+["Immunity","herbal immunity booster","immunity tablets natural, giloy tablets","Buy","Immunity product page"],
+["Guides","how to take herbal tablets","best time to take herbal supplements","Learn","Blog guide"],
+["Brand","Herbal Roots demo","Herbal Roots products, Herbal Roots reviews","Navigate","Home"]
+];
+var PG=[
+{p:"Home",ot:"Herbal Roots demo",nt:"Herbal Supplements and Wellness Products | Herbal Roots demo",od:"(none)",nd:"Natural herbal tablets, juices and oils for digestion, immunity and women's wellness. Made from traditional recipes. Free shipping over the threshold.",oh:"Welcome to our store",nh:"Herbal Supplements for Everyday Wellness"},
+{p:"Digestive Care collection",ot:"Digestive Care",nt:"Herbal Digestion Tablets and Remedies | Herbal Roots demo",od:"(none)",nd:"Herbal tablets and powders for digestion and bloating. Compare ingredients, dosage and pack sizes, and read how to choose the right one.",oh:"Digestive Care",nh:"Herbal Digestion Tablets and Remedies"},
+{p:"Immunity tablets (product)",ot:"Immunity Tablets 60",nt:"Herbal Immunity Booster Tablets, 60 Tablets | Herbal Roots demo",od:"Immunity tablets, 60 pcs.",nd:"Herbal immunity booster with giloy and tulsi, 60 tablets. Ingredients, dosage, who it suits and what to expect in the first weeks.",oh:"Immunity Tablets 60",nh:"Herbal Immunity Booster Tablets"},
+{p:"Women's Wellness collection",ot:"Women",nt:"Herbal Supplements for Women's Wellness | Herbal Roots demo",od:"(none)",nd:"Herbal tablets and juices for women's wellness and hormone balance. Ingredients, dosage and a short guide to choosing the right product.",oh:"Women",nh:"Herbal Supplements for Women's Wellness"},
+{p:"Guide (blog)",ot:"Blog post",nt:"How and When to Take Herbal Tablets | Herbal Roots demo",od:"(none)",nd:"When to take herbal tablets, with or without food, how long before you notice a change, and which products can be combined.",oh:"Tips",nh:"How and When to Take Herbal Tablets"}
+];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var cur="All",tb=document.getElementById("tabs");
+["All","High","Medium","Low"].forEach(function(k){var b=el("button",k==cur?"on":"",k);b.onclick=function(){cur=k;[].forEach.call(tb.children,function(x){x.className=x.textContent==k?"on":""});draw()};tb.appendChild(b)});
+function draw(){var r=document.getElementById("rows");r.innerHTML="";ISS.forEach(function(i){if(cur!="All"&&i[0]!=cur)return;var tr=el("tr");var td=el("td");td.appendChild(el("span","tag "+i[0],i[0]));tr.appendChild(td);for(var j=1;j<5;j++)tr.appendChild(el("td","",i[j]));r.appendChild(tr)})}
+draw();
+document.getElementById("cHigh").textContent=ISS.filter(function(i){return i[0]=="High"}).length;
+document.getElementById("cMed").textContent=ISS.filter(function(i){return i[0]=="Medium"}).length;
+var DQ=String.fromCharCode(34);
+function q(s){return DQ+String(s).split(DQ).join(DQ+DQ)+DQ}
+document.getElementById("csv").onclick=function(){var t=[["Impact","Area","Finding","Fix","Pages"]].concat(ISS).map(function(r){return r.map(q).join(",")}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="seo-issue-sheet.csv";a.click()};
+var kb=document.getElementById("kwrows");KW.forEach(function(k){var tr=el("tr");k.forEach(function(c){tr.appendChild(el("td","",c))});kb.appendChild(tr)});
+function lenTag(s,lo,hi){var n=s.length;return el("span","len "+(n>=lo&&n<=hi?"ok":"bad"),n+" characters")}
+var rw=document.getElementById("rewrite");
+PG.forEach(function(g){var c=el("div","card");c.appendChild(el("h3","",g.p));
+var s=el("div","serp");s.appendChild(el("div","u","herbalroots-demo.example"));s.appendChild(el("div","t",g.nt));s.appendChild(el("div","d",g.nd));c.appendChild(s);
+[["Title",g.ot,g.nt,30,60],["Meta description",g.od,g.nd,120,160],["H1",g.oh,g.nh,10,70]].forEach(function(f){var ba=el("div","ba");var o=el("div","old");o.appendChild(el("small","",f[0]+" before"));o.appendChild(el("div","",f[1]));var n=el("div","new");n.appendChild(el("small","",f[0]+" after"));n.appendChild(el("div","",f[2]));n.appendChild(lenTag(f[2],f[3],f[4]));var b=el("button","cp","Copy");b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(f[2]);b.textContent="Copied"};n.appendChild(document.createTextNode(" "));n.appendChild(b);ba.appendChild(o);ba.appendChild(n);c.appendChild(ba);c.appendChild(el("div","",""))});
+rw.appendChild(c)});
+</script>
+</body>
+</html>
